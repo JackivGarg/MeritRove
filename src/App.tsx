@@ -1,8 +1,9 @@
 import { GoalDraftForm } from "./GoalDraftForm";
-import { sampleTask } from "./data/sampleTask";
+import { sampleTaskId, tasks } from "./data/tasks";
 import "./styles.css";
 
 export function App() {
+  const sampleTask = tasks[sampleTaskId];
   return (
     <>
       <header className="site-header">
