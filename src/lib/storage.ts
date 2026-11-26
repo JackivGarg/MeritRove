@@ -1,7 +1,9 @@
 import { roles, type RoleId } from "../data/roles.ts";
+import { tasks, type TaskId } from "../data/tasks.ts";
 
 const draftKey = "meritrove-campus:goal-draft:v1";
 const goalKey = "meritrove-campus:career-goal:v1";
+const startedTaskKey = "meritrove-campus:started-task:v1";
 
 export function loadCareerGoal(): RoleId | null {
   const stored = readStorage(goalKey);
@@ -25,6 +27,20 @@ export function loadCareerGoal(): RoleId | null {
 export function saveCareerGoal(roleId: RoleId): boolean {
   try {
     localStorage.setItem(goalKey, roleId);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export function loadStartedTask(): TaskId | null {
+  const stored = readStorage(startedTaskKey);
+  return stored && Object.hasOwn(tasks, stored) ? stored as TaskId : null;
+}
+
+export function saveStartedTask(taskId: TaskId): boolean {
+  try {
+    localStorage.setItem(startedTaskKey, taskId);
     return true;
   } catch {
     return false;

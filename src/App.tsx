@@ -1,14 +1,30 @@
 import { useState } from "react";
 
 import { GoalDraftForm } from "./GoalDraftForm";
+import { tasks, type TaskId } from "./data/tasks";
 import { matchTask } from "./features/tasks/matchTask";
 import { TaskBrief } from "./features/tasks/TaskBrief";
-import { loadCareerGoal } from "./lib/storage";
+import { loadCareerGoal, loadStartedTask, saveStartedTask } from "./lib/storage";
 import "./styles.css";
 
 export function App() {
   const [savedRoleId, setSavedRoleId] = useState(loadCareerGoal);
   const { taskId, isSample } = matchTask(savedRoleId);
+  const [startedTaskId, setStartedTaskId] = useState(loadStartedTask);
+  const [visibleTaskId, setVisibleTaskId] = useState<TaskId | null>(null);
+  const [taskFeedback, setTaskFeedback] = useState("");
+  const shownTaskId = visibleTaskId === startedTaskId && startedTaskId ? startedTaskId : taskId;
+  const isStarted = shownTaskId === startedTaskId;
+  const showSample = isSample && !isStarted;
+
+  function startTask() {
+    if (!saveStartedTask(shownTaskId)) {
+      setTaskFeedback("This browser couldn’t save your task.");
+      return;
+    }
+    setStartedTaskId(shownTaskId);
+    setTaskFeedback("Task saved on this device.");
+  }
   return (
     <>
       <header className="site-header">
@@ -31,12 +47,34 @@ export function App() {
           <section className="panel" id="goal">
             <h2>Your career goal</h2>
             <p>Think of a tech role you’d like to explore.</p>
-            <GoalDraftForm savedRoleId={savedRoleId} onGoalSaved={setSavedRoleId} />
+            <GoalDraftForm savedRoleId={savedRoleId} onGoalSaved={(roleId) => {
+              setSavedRoleId(roleId);
+              setVisibleTaskId(null);
+              setTaskFeedback("");
+            }} />
           </section>
           <section className="panel" id="tasks">
-            <h2>{isSample ? "Sample task" : "Recommended task"}</h2>
-            {isSample && <p><a href="#goal">Save a career goal</a> to get a recommendation.</p>}
-            <TaskBrief taskId={taskId} />
+            <h2>{showSample ? "Sample task" : isStarted ? "Task in progress" : "Recommended task"}</h2>
+            {showSample && <p><a href="#goal">Save a career goal</a> to get a recommendation.</p>}
+            {startedTaskId && startedTaskId !== taskId && (
+              <div className="task-actions">
+                {isStarted ? (
+                  <button type="button" onClick={() => { setVisibleTaskId(null); setTaskFeedback(""); }}>View recommendation</button>
+                ) : (
+                  <button type="button" onClick={() => { setVisibleTaskId(startedTaskId); setTaskFeedback(""); }}>
+                    View active task: {tasks[startedTaskId].title}
+                  </button>
+                )}
+              </div>
+            )}
+            <TaskBrief taskId={shownTaskId} />
+            {!showSample && !isStarted && (
+              <div className="task-actions">
+                <button type="button" onClick={startTask}>{startedTaskId ? "Replace active task" : "Start task"}</button>
+                {startedTaskId && <p>Starting this task replaces your current active task on this device.</p>}
+              </div>
+            )}
+            {taskFeedback && <p className="task-feedback" role="status">{taskFeedback}</p>}
           </section>
         </div>
       </main>

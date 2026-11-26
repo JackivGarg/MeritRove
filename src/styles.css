@@ -41,3 +41,6 @@ form [role="status"] { margin-top: .65rem; }
 .task-criteria h4 { margin: 0; }
 .task-criteria ul { margin: .4rem 0 0; padding-left: 1.2rem; }
 .task-criteria li + li { margin-top: .25rem; }
+.task-actions { margin-block: .8rem; }
+.task-actions p { font-size: .9rem; margin-top: .5rem; }
+.panel .task-feedback { margin-top: .65rem; color: #43584d; }
