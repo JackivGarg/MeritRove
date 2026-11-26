@@ -10,10 +10,11 @@ export function GoalDraftForm() {
     roles.find((role) => role.title.toLowerCase() === draft.targetRole.trim().toLowerCase())?.id ?? "",
   );
   const [feedback, setFeedback] = useState("");
+  const selectedRole = roles.find((role) => role.id === roleId);
 
   function save(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const targetRole = roles.find((role) => role.id === roleId)?.title;
+    const targetRole = selectedRole?.title;
     if (!targetRole) {
       setFeedback("Enter a target role before saving.");
       return;
@@ -33,6 +34,12 @@ export function GoalDraftForm() {
         }} />
         <button type="submit">Save draft</button>
       </div>
+      {selectedRole && (
+        <div className="role-preview">
+          <p>{selectedRole.description}</p>
+          <p><strong>Skills to practise</strong> · {selectedRole.skills}</p>
+        </div>
+      )}
       {feedback && <p role="status">{feedback}</p>}
     </form>
   );
