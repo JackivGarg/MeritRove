@@ -36,3 +36,4 @@ form [role="status"] { margin-top: .65rem; }
 .role-preview { margin-top: .8rem; padding: .85rem 1rem; border-left: 3px solid #007e62; background: #f0f7f2; }
 .role-preview p { margin-bottom: .3rem; }
 .panel .goal-error { margin-top: .65rem; color: #9c2626; }
+.panel .saved-goal { margin-top: .65rem; color: #00654f; }

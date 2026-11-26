@@ -1,29 +1,29 @@
 import { useState, type FormEvent } from "react";
 
 import { roles } from "./data/roles";
-import { loadGoalDraft, saveGoalDraft } from "./lib/storage";
+import { loadCareerGoal, saveCareerGoal } from "./lib/storage";
 import { RolePicker } from "./RolePicker";
 
 export function GoalDraftForm() {
-  const [draft] = useState(loadGoalDraft);
-  const [roleId, setRoleId] = useState(() =>
-    roles.find((role) => role.title.toLowerCase() === draft.targetRole.trim().toLowerCase())?.id ?? "",
-  );
+  const [savedRoleId, setSavedRoleId] = useState(loadCareerGoal);
+  const [roleId, setRoleId] = useState<string>(savedRoleId ?? "");
   const [feedback, setFeedback] = useState("");
   const [showRoleError, setShowRoleError] = useState(false);
   const selectedRole = roles.find((role) => role.id === roleId);
 
   function save(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const targetRole = selectedRole?.title;
-    if (!targetRole) {
+    if (!selectedRole) {
       setShowRoleError(true);
       event.currentTarget.querySelector("select")?.focus();
       return;
     }
-    setFeedback(saveGoalDraft({ targetRole })
-      ? "Draft saved on this device."
-      : "This browser couldn’t save your draft.");
+    if (saveCareerGoal(selectedRole.id)) {
+      setSavedRoleId(selectedRole.id);
+      setFeedback("Career goal saved on this device.");
+    } else {
+      setFeedback("This browser couldn’t save your career goal.");
+    }
   }
 
   return (
@@ -35,9 +35,12 @@ export function GoalDraftForm() {
           setFeedback("");
           setShowRoleError(false);
         }} />
-        <button type="submit">Save draft</button>
+        <button type="submit">Save goal</button>
       </div>
       {showRoleError && <p className="goal-error" id="goal-error" role="alert">Choose a target role before saving.</p>}
+      {savedRoleId && (
+        <p className="saved-goal">Saved goal: {roles.find((role) => role.id === savedRoleId)?.title}</p>
+      )}
       {selectedRole && (
         <div className="role-preview">
           <p>{selectedRole.description}</p>
