@@ -1,4 +1,5 @@
 import { GoalDraftForm } from "./GoalDraftForm";
+import { sampleTask } from "./data/sampleTask";
 import "./styles.css";
 
 export function App() {
@@ -28,7 +29,12 @@ export function App() {
           </section>
           <section className="panel" id="tasks">
             <h2>Sample task</h2>
-            <p>Build a small API that helps students find upcoming campus events.</p>
+            <p className="eyebrow">{sampleTask.role}</p>
+            <h3>{sampleTask.title}</h3>
+            <p>{sampleTask.brief}</p>
+            <ul>
+              {sampleTask.deliverables.map((item) => <li key={item}>{item}</li>)}
+            </ul>
           </section>
         </div>
       </main>
