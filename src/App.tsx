@@ -1,3 +1,4 @@
+import { GoalDraftForm } from "./GoalDraftForm";
 import "./styles.css";
 
 export function App() {
@@ -23,6 +24,7 @@ export function App() {
           <section className="panel" id="goal">
             <h2>Your career goal</h2>
             <p>Think of a tech role you’d like to explore.</p>
+            <GoalDraftForm />
           </section>
           <section className="panel" id="tasks">
             <h2>Sample task</h2>
