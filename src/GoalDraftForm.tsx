@@ -1,11 +1,15 @@
 import { useState, type FormEvent } from "react";
 
-import { roles } from "./data/roles";
-import { loadCareerGoal, saveCareerGoal } from "./lib/storage";
+import { roles, type RoleId } from "./data/roles";
+import { saveCareerGoal } from "./lib/storage";
 import { RolePicker } from "./RolePicker";
 
-export function GoalDraftForm() {
-  const [savedRoleId, setSavedRoleId] = useState(loadCareerGoal);
+interface GoalDraftFormProps {
+  savedRoleId: RoleId | null;
+  onGoalSaved: (roleId: RoleId) => void;
+}
+
+export function GoalDraftForm({ savedRoleId, onGoalSaved }: GoalDraftFormProps) {
   const [roleId, setRoleId] = useState<string>(savedRoleId ?? "");
   const [feedback, setFeedback] = useState("");
   const [showRoleError, setShowRoleError] = useState(false);
@@ -19,7 +23,7 @@ export function GoalDraftForm() {
       return;
     }
     if (saveCareerGoal(selectedRole.id)) {
-      setSavedRoleId(selectedRole.id);
+      onGoalSaved(selectedRole.id);
       setFeedback("Career goal saved on this device.");
     } else {
       setFeedback("This browser couldn’t save your career goal.");

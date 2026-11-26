@@ -1,10 +1,15 @@
+import { useState } from "react";
+
 import { GoalDraftForm } from "./GoalDraftForm";
 import { tasks } from "./data/tasks";
 import { matchTask } from "./features/tasks/matchTask";
+import { loadCareerGoal } from "./lib/storage";
 import "./styles.css";
 
 export function App() {
-  const sampleTask = tasks[matchTask(null).taskId];
+  const [savedRoleId, setSavedRoleId] = useState(loadCareerGoal);
+  const { taskId, isSample } = matchTask(savedRoleId);
+  const task = tasks[taskId];
   return (
     <>
       <header className="site-header">
@@ -13,7 +18,7 @@ export function App() {
           <nav aria-label="Main navigation">
             <a href="#overview">Overview</a>
             <a href="#goal">Career goal</a>
-            <a href="#tasks">Sample task</a>
+            <a href="#tasks">Practical tasks</a>
           </nav>
         </div>
       </header>
@@ -27,15 +32,16 @@ export function App() {
           <section className="panel" id="goal">
             <h2>Your career goal</h2>
             <p>Think of a tech role you’d like to explore.</p>
-            <GoalDraftForm />
+            <GoalDraftForm savedRoleId={savedRoleId} onGoalSaved={setSavedRoleId} />
           </section>
           <section className="panel" id="tasks">
-            <h2>Sample task</h2>
-            <p className="eyebrow">{sampleTask.role}</p>
-            <h3>{sampleTask.title}</h3>
-            <p>{sampleTask.brief}</p>
+            <h2>{isSample ? "Sample task" : "Recommended task"}</h2>
+            {isSample && <p><a href="#goal">Save a career goal</a> to get a recommendation.</p>}
+            <p className="eyebrow">{task.role}</p>
+            <h3>{task.title}</h3>
+            <p>{task.brief}</p>
             <ul>
-              {sampleTask.deliverables.map((item) => <li key={item}>{item}</li>)}
+              {task.deliverables.map((item) => <li key={item}>{item}</li>)}
             </ul>
           </section>
         </div>
