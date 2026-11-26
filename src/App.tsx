@@ -1,15 +1,14 @@
 import { useState } from "react";
 
 import { GoalDraftForm } from "./GoalDraftForm";
-import { tasks } from "./data/tasks";
 import { matchTask } from "./features/tasks/matchTask";
+import { TaskBrief } from "./features/tasks/TaskBrief";
 import { loadCareerGoal } from "./lib/storage";
 import "./styles.css";
 
 export function App() {
   const [savedRoleId, setSavedRoleId] = useState(loadCareerGoal);
   const { taskId, isSample } = matchTask(savedRoleId);
-  const task = tasks[taskId];
   return (
     <>
       <header className="site-header">
@@ -37,12 +36,7 @@ export function App() {
           <section className="panel" id="tasks">
             <h2>{isSample ? "Sample task" : "Recommended task"}</h2>
             {isSample && <p><a href="#goal">Save a career goal</a> to get a recommendation.</p>}
-            <p className="eyebrow">{task.role}</p>
-            <h3>{task.title}</h3>
-            <p>{task.brief}</p>
-            <ul>
-              {task.deliverables.map((item) => <li key={item}>{item}</li>)}
-            </ul>
+            <TaskBrief taskId={taskId} />
           </section>
         </div>
       </main>
