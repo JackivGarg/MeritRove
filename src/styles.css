@@ -1,0 +1,28 @@
+:root {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: #172720;
+  background: #f5f7f2;
+  font-synthesis: none;
+  line-height: 1.55;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: #00654f; }
+:focus-visible { outline: 3px solid #007e62; outline-offset: 4px; }
+.wrap { width: min(100% - 2rem, 66rem); margin-inline: auto; }
+.site-header { background: #fff; border-bottom: 1px solid #dce4da; }
+.header-inner { display: flex; flex-wrap: wrap; gap: .75rem 2rem; justify-content: space-between; align-items: center; padding-block: 1rem; }
+.wordmark { color: #172720; font-size: 1.45rem; font-weight: 800; letter-spacing: -.055em; text-decoration: none; }
+.wordmark span { color: #007e62; }
+nav { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; }
+nav a { text-decoration: none; font-size: .95rem; font-weight: 600; }
+nav a:hover { text-decoration: underline; }
+.hero { padding: clamp(2.5rem, 7vw, 5rem) 0 2rem; }
+.eyebrow { color: #00654f; font-size: .85rem; font-weight: 750; text-transform: uppercase; letter-spacing: .1em; }
+h1 { max-width: 16ch; margin: .4rem 0 .65rem; font-size: clamp(2.35rem, 6vw, 4.6rem); line-height: 1.02; letter-spacing: -.06em; }
+.hero p:last-child { max-width: 48ch; color: #43584d; }
+.sections { display: grid; gap: 1rem; padding-block: 1rem 3rem; }
+.panel { padding: clamp(1rem, 4vw, 1.75rem); border: 1px solid #dce4da; border-radius: 1rem; background: #fff; scroll-margin-top: 1rem; }
+.panel h2, .panel h3 { margin: 0 0 .35rem; }
+.panel p { margin: 0 0 .75rem; }
+.panel p:last-child { margin-bottom: 0; }
