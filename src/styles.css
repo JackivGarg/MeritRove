@@ -28,8 +28,8 @@ h1 { max-width: 16ch; margin: .4rem 0 .65rem; font-size: clamp(2.35rem, 6vw, 4.6
 .panel p:last-child { margin-bottom: 0; }
 form label { display: block; font-weight: 650; margin-bottom: .35rem; }
 .form-row { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; }
-input, button { font: inherit; padding: .55rem .75rem; border-radius: .55rem; }
-input { border: 1px solid #82958a; width: min(100%, 22rem); }
+select, button { font: inherit; padding: .55rem .75rem; border-radius: .55rem; }
+select { border: 1px solid #82958a; width: min(100%, 22rem); background: white; }
 button { border: 1px solid #00654f; background: #00654f; color: white; cursor: pointer; font-weight: 650; }
 button:hover { background: #004b3a; }
 form [role="status"] { margin-top: .65rem; }

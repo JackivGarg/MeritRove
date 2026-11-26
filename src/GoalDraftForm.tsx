@@ -1,19 +1,23 @@
 import { useState, type FormEvent } from "react";
 
+import { roles } from "./data/roles";
 import { loadGoalDraft, saveGoalDraft } from "./lib/storage";
+import { RolePicker } from "./RolePicker";
 
 export function GoalDraftForm() {
-  const [draft, setDraft] = useState(loadGoalDraft);
+  const [draft] = useState(loadGoalDraft);
+  const [roleId, setRoleId] = useState(() =>
+    roles.find((role) => role.title.toLowerCase() === draft.targetRole.trim().toLowerCase())?.id ?? "",
+  );
   const [feedback, setFeedback] = useState("");
 
   function save(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const targetRole = draft.targetRole.trim();
+    const targetRole = roles.find((role) => role.id === roleId)?.title;
     if (!targetRole) {
       setFeedback("Enter a target role before saving.");
       return;
     }
-    setDraft({ targetRole });
     setFeedback(saveGoalDraft({ targetRole })
       ? "Draft saved on this device."
       : "This browser couldn’t save your draft.");
@@ -23,11 +27,10 @@ export function GoalDraftForm() {
     <form onSubmit={save}>
       <label htmlFor="target-role">Target role</label>
       <div className="form-row">
-        <input id="target-role" value={draft.targetRole} placeholder="e.g. Backend intern"
-          required maxLength={80} onChange={(event) => {
-            setDraft({ targetRole: event.target.value });
-            setFeedback("");
-          }} />
+        <RolePicker value={roleId} onChange={(value) => {
+          setRoleId(value);
+          setFeedback("");
+        }} />
         <button type="submit">Save draft</button>
       </div>
       {feedback && <p role="status">{feedback}</p>}
