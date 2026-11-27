@@ -4,6 +4,7 @@ import { GoalDraftForm } from "./GoalDraftForm";
 import { tasks, type TaskId } from "./data/tasks";
 import "./styles.css";
 import { CareerCard } from "./features/career-card/CareerCard";
+import { RoadmapPanel } from "./features/roadmap/RoadmapPanel";
 import { matchTask } from "./features/tasks/matchTask";
 import { SubmissionForm } from "./features/submission/SubmissionForm";
 import { loadSubmissions } from "./features/submission/submissionStorage";
@@ -40,6 +41,7 @@ export function App() {
           <nav aria-label="Main navigation">
             <a href="#overview">Overview</a>
             <a href="#goal">Career goal</a>
+            <a href="#roadmap">Roadmap</a>
             <a href="#tasks">Practical tasks</a>
             <a href="#career-card">Career Card</a>
           </nav>
@@ -61,6 +63,7 @@ export function App() {
               setTaskFeedback("");
             }} />
           </section>
+          <RoadmapPanel roleId={savedRoleId} />
           <section className="panel" id="tasks">
             <h2>{showSample ? "Sample task" : shownSubmission ? "Completed task" : isStarted ? "Task in progress" : "Recommended task"}</h2>
             {showSample && <p><a href="#goal">Save a career goal</a> to get a recommendation.</p>}

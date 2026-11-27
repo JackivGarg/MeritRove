@@ -62,6 +62,16 @@ textarea { min-height: 6rem; resize: vertical; }
 .career-contribution { white-space: pre-wrap; overflow-wrap: anywhere; }
 .project-evidence { font-weight: 650; overflow-wrap: anywhere; }
 .project-host { color: #43584d; font-weight: 400; }
+.skill-list { margin: 0; padding: 0; border: 0; min-width: 0; }
+.skill-list legend { font-weight: 700; margin-bottom: .35rem; }
+.check-label { display: flex; align-items: center; gap: .55rem; width: fit-content; cursor: pointer; }
+form .check-label { display: flex; margin-bottom: .4rem; }
+.check-label input { width: 1.1rem; height: 1.1rem; margin: 0; flex: 0 0 auto; accent-color: #0f8c68; }
+.weekly-plan { margin-top: 1.4rem; }
+.weekly-steps { list-style: none; margin: .75rem 0 1rem; padding: 0; border: 1px solid #deded7; border-radius: 8px; }
+.weekly-steps li { padding: .9rem 1rem; }
+.weekly-steps li + li { border-top: 1px solid #deded7; }
+.weekly-steps h4 { margin: 0 0 .3rem; }
 .submission-buttons { display: flex; flex-wrap: wrap; gap: .6rem; }
 @media (max-width: 36rem) {
   .header-inner { align-items: flex-start; flex-direction: column; gap: .45rem; }
