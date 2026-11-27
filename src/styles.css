@@ -47,3 +47,6 @@ form [role="status"] { margin-top: .65rem; }
 input, textarea { width: min(100%, 36rem); padding: .55rem .75rem; border: 1px solid #82958a; border-radius: .55rem; background: white; font: inherit; }
 .submission-field { margin-top: 1rem; }
 textarea { min-height: 6rem; resize: vertical; }
+.career-card { border-top: 4px solid #007e62; }
+.career-card-header { padding-bottom: 1rem; border-bottom: 1px solid #dce4da; }
+.career-card-header h2 { font-size: clamp(1.6rem, 4vw, 2.4rem); letter-spacing: -.045em; }

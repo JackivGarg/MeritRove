@@ -2,6 +2,7 @@ import { useState } from "react";
 
 import { GoalDraftForm } from "./GoalDraftForm";
 import { tasks, type TaskId } from "./data/tasks";
+import { CareerCard } from "./features/career-card/CareerCard";
 import { matchTask } from "./features/tasks/matchTask";
 import { SubmissionForm } from "./features/submission/SubmissionForm";
 import { loadSubmissions } from "./features/submission/submissionStorage";
@@ -39,6 +40,7 @@ export function App() {
             <a href="#overview">Overview</a>
             <a href="#goal">Career goal</a>
             <a href="#tasks">Practical tasks</a>
+            <a href="#career-card">Career Card</a>
           </nav>
         </div>
       </header>
@@ -87,6 +89,7 @@ export function App() {
                 submission, ...previous.filter((item) => item.taskId !== submission.taskId),
               ])} />
           )}
+          <CareerCard />
         </div>
       </main>
     </>
