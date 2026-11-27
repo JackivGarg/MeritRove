@@ -34,17 +34,16 @@ Imagine a student who knows basic Python, wants an applied machine learning inte
 
 Each step answers a decision students face between class and placements. They know what to start, what finished work looks like, where to ask for help, and how to talk about what they built.
 
-## What we built during the buildathon
-
-MERITrove began as an interview-practice tool and already had student preparation features before the event. The buildathon work connects those pieces into a clearer path from a student’s goal to evidence they can share.
-
-- **Roadmap.** Simplified the intake around role, current skills, and weekly time. Added a focused next step and direct weekly check-ins.
-- **Tasks and feedback.** Linked relevant briefs from the roadmap, preserved access to an active assignment when the student changes direction, and added a route from a task to a relevant Circle search.
-- **Career Card.** Added a submission receipt and a direct way to feature completed work in the Career Card workshop.
-- **Hiring.** Added example internship cards that show the offer alongside skills and evidence. Students can compare an example target with their Readiness score and export a preview of one submitted project.
-
 ## How the prototype works
 
-The interface uses **React and TypeScript**. A **FastAPI** backend handles account access, roadmaps, tasks, community activity, and evidence. **PostgreSQL on Supabase** stores the application records. The roadmap, assignment, submission, and Career Card use those records to keep work available across visits.
+For a task like building an inference API, MERITrove keeps three records with distinct meanings.
 
-Task submission checks the delivery contract, such as required artifacts and declared paths. A repository link and pinned commit let someone inspect what the student submitted. The student reports milestone completion, and reviewers assess the quality of the work. Hiring listings and thresholds are illustrative. Readiness represents preparation evidence, and the sample cards use it as one comparison point.
+| Record | What it tells the student or reviewer |
+| --- | --- |
+| **Weekly check-in** | The student marks a roadmap milestone complete. They can return the following week and see where they left off. |
+| **Task submission** | The student submits a repository, a pinned commit, and a reflection. The app checks that the submission includes the items required by the brief, such as a named file in the file list. A reviewer can open that commit to assess the implementation. |
+| **Career Card entry** | The student selects the submission in the workshop and places it on their card. Someone reading it can follow the reflection back to the version of the API the student chose to share. |
+
+The **Hiring** view gives students an example of how that evidence might be read. An illustrative internship lists the skills and project work a reviewer would look for. Students can compare their preparation with the example and export a preview of a project they would discuss in an interview.
+
+The prototype uses **React and TypeScript** for the interface, **FastAPI** for application logic, and **PostgreSQL on Supabase** to save work across visits.
