@@ -2,13 +2,13 @@ import { useState } from "react";
 
 import { GoalDraftForm } from "./GoalDraftForm";
 import { tasks, type TaskId } from "./data/tasks";
+import "./styles.css";
 import { CareerCard } from "./features/career-card/CareerCard";
 import { matchTask } from "./features/tasks/matchTask";
 import { SubmissionForm } from "./features/submission/SubmissionForm";
 import { loadSubmissions } from "./features/submission/submissionStorage";
 import { TaskBrief } from "./features/tasks/TaskBrief";
 import { loadCareerGoal, loadStartedTask, saveStartedTask } from "./lib/storage";
-import "./styles.css";
 
 export function App() {
   const [savedRoleId, setSavedRoleId] = useState(loadCareerGoal);

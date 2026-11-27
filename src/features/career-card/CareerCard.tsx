@@ -1,5 +1,6 @@
 import { tasks } from "../../data/tasks";
 import type { ProjectSubmission } from "../submission/submission";
+import "./print.css";
 
 export function CareerCard({ submissions }: { submissions: readonly ProjectSubmission[] }) {
   return (

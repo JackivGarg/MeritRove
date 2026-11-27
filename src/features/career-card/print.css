@@ -1,0 +1,18 @@
+@media print {
+  @page { margin: 17mm; }
+
+  :root, body { background: white; color: black; }
+  .site-header, .hero, .sections > :not(.career-card), .print-action { display: none; }
+  .wrap { width: 100%; margin: 0; }
+  .sections { display: block; padding: 0; }
+  .career-card { padding: 0; border: 0; border-radius: 0; }
+  .career-card-header, .career-projects li { break-inside: avoid; }
+  .career-projects p, .career-projects h3, .career-projects h4 { color: black; }
+  .project-evidence::after {
+    display: block;
+    content: attr(href);
+    color: black;
+    font-size: .9rem;
+    overflow-wrap: anywhere;
+  }
+}
