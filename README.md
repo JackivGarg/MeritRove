@@ -18,6 +18,10 @@ A student can finish a Python course and still spend an evening wondering what t
 | **“What should I improve before my interview?”** | **Interview Practice** gives students feedback on attempts. **Readiness** brings preparation evidence together, including interview activity and connected profiles. | A clearer choice about what to practise next and a chance to explain project decisions aloud. |
 | **“How do I show the depth of my work?”** | The **Career Card** lets students curate recorded projects, milestones, and coding activity. A project can include a reflection and a pinned commit a reviewer can open. | Evidence behind a skill claim and a concrete starting point for a hiring conversation. |
 
+## What makes MERITrove different
+
+The same piece of work follows the student through preparation. A roadmap milestone opens a related task. The submission records the exact version the student chose to share. The Career Card gives a reviewer a way to inspect that version and ask about a decision the student actually made. A course or practice score can tell you what someone studied. This workflow shows how they used it.
+
 ## What the buildathon adds
 
 The buildathon work connects the existing platform’s **Roadmap → Tasks → Career Card** workflow. Weekly check-ins and links to related tasks make it easier to go from a plan to a deliverable. Completed submissions can be featured on the Career Card.
