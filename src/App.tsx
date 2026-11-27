@@ -1,6 +1,12 @@
 import { useState } from "react";
+import "@fontsource-variable/manrope";
+import "@fontsource-variable/space-grotesk";
 
+import { CampusHeader, useCampusPage } from "./CampusShell";
+import { HomePanel, ReadinessPanel } from "./CampusOverview";
+import { CommunityPanel } from "./CommunityPanel";
 import { GoalDraftForm } from "./GoalDraftForm";
+import { LandingPage } from "./LandingPage";
 import { tasks, type TaskId } from "./data/tasks";
 import "./styles.css";
 import { CareerCard } from "./features/career-card/CareerCard";
@@ -13,6 +19,7 @@ import { TaskBrief } from "./features/tasks/TaskBrief";
 import { loadCareerGoal, loadStartedTask, saveStartedTask } from "./lib/storage";
 
 export function App() {
+  const page = useCampusPage();
   const [savedRoleId, setSavedRoleId] = useState(loadCareerGoal);
   const { taskId, isSample } = matchTask(savedRoleId);
   const [startedTaskId, setStartedTaskId] = useState(loadStartedTask);
@@ -35,27 +42,18 @@ export function App() {
   }
   return (
     <>
-      <a className="skip-link" href="#overview">Skip to content</a>
-      <header className="site-header">
-        <div className="wrap header-inner">
-          <a className="wordmark" href="#overview">MERIT<span>rove</span></a>
-          <nav aria-label="Main navigation">
-            <a href="#overview">Overview</a>
-            <a href="#goal">Career goal</a>
-            <a href="#roadmap">Roadmap</a>
-            <a href="#tasks">Practical tasks</a>
-            <a href="#career-card">Career Card</a>
-            <a href="#hiring">Hiring</a>
-          </nav>
-        </div>
-      </header>
-      <main className="wrap" id="overview" tabIndex={-1}>
-        <section className="hero" aria-labelledby="page-title">
-          <p className="eyebrow">Career preparation for university students</p>
-          <h1 id="page-title">Turn practice into work you can show.</h1>
-          <p>Start with a role you’re interested in and see what practical preparation could look like.</p>
-        </section>
-        <div className="sections">
+      <a className="skip-link" href="#main-content" onClick={(event) => {
+        event.preventDefault();
+        document.getElementById("main-content")?.focus();
+      }}>Skip to content</a>
+      <CampusHeader page={page} />
+      <main className={page === "landing" ? undefined : "wrap"} id="main-content" tabIndex={-1}>
+        {page === "landing" ? <LandingPage /> : <div className="sections">
+          {page === "home" && <HomePanel goal={savedRoleId} completedProjects={submissions.length} />}
+          {page === "community" && <><div className="page-heading"><h1>Community</h1></div><CommunityPanel /></>}
+          {page === "readiness" && <><div className="page-heading"><h1>Readiness</h1></div><ReadinessPanel goal={savedRoleId} completedProjects={submissions.length} /></>}
+          {page === "career" && <>
+          <div className="page-heading"><h1>Career</h1><p>Plan your next steps and show what you’ve built.</p></div>
           <section className="panel" id="goal">
             <h2>Your career goal</h2>
             <p>Think of a tech role you’d like to explore.</p>
@@ -66,6 +64,10 @@ export function App() {
             }} />
           </section>
           <RoadmapPanel roleId={savedRoleId} />
+          <CareerCard submissions={submissions} />
+          </>}
+          {page === "tasks" && <>
+          <div className="page-heading"><h1>Tasks</h1><p>Build practical work for your target role.</p></div>
           <section className="panel" id="tasks">
             <h2>{showSample ? "Sample task" : shownSubmission ? "Completed task" : isStarted ? "Task in progress" : "Recommended task"}</h2>
             {showSample && <p><a href="#goal">Save a career goal</a> to get a recommendation.</p>}
@@ -97,9 +99,9 @@ export function App() {
                 submission, ...previous.filter((item) => item.taskId !== submission.taskId),
               ])} />
           )}
-          <CareerCard submissions={submissions} />
-          <HiringPanel goal={savedRoleId} submissions={submissions} />
-        </div>
+          </>}
+          {page === "hiring" && <HiringPanel goal={savedRoleId} submissions={submissions} />}
+        </div>}
       </main>
     </>
   );

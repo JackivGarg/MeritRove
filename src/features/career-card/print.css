@@ -2,7 +2,7 @@
   @page { margin: 17mm; }
 
   :root, body { background: white; color: black; }
-  .skip-link, .site-header, .hero, .sections > :not(.career-card), .print-action { display: none; }
+  .skip-link, .site-header, .sections > :not(.career-card), .print-action { display: none; }
   .wrap { width: 100%; margin: 0; }
   .sections { display: block; padding: 0; }
   .career-card { padding: 0; border: 0; border-radius: 0; }
