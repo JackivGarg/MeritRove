@@ -163,3 +163,7 @@
 }
 .campus-week-list p { margin: 4px 0; }
 .campus-planner-details > summary { margin: 12px 0; cursor: pointer; }
+
+.campus-week-list > li > div { padding: 12px; border-bottom: 1px solid var(--soft); }
+.campus-current-milestone { border-inline-start: 3px solid var(--accent); }
+.campus-milestone-controls, .campus-milestone-controls > span { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }

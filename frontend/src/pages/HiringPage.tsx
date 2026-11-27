@@ -10,6 +10,23 @@ import "./CareerHiringHeader.css";
 
 type SubmittedProject = CareerProofCard["proofs"][number];
 
+const sampleProjects = [
+  {
+    title: "Campus lab booking API",
+    skills: "Backend · API design · Testing",
+    problem: "Students need to reserve a lab slot even when several people try to book it at once.",
+    work: "An API accepts a booking request and returns a conflict response when the slot is already taken.",
+    evidence: "Send two booking requests for the same slot. Expect one 201 Created, one 409 Conflict, and one saved reservation.",
+  },
+  {
+    title: "Campus shuttle demand report",
+    skills: "Data analysis · SQL · Reporting",
+    problem: "Campus transport staff need to decide when an extra shuttle would help most.",
+    work: "A reproducible analysis groups sample ride counts by weekday and departure time and flags missing observations.",
+    evidence: "Trace one peak-hour bar back to the SQL result. Verify that missing stops are excluded from the average and listed in the caveats.",
+  },
+];
+
 function proofStatus(project: SubmittedProject) {
   return project.review_count ? `Submitted · ${project.review_count} peer review${project.review_count === 1 ? "" : "s"}` : "Submitted";
 }
@@ -93,6 +110,22 @@ export function HiringPage() {
           <button className="ghost-button" onClick={() => downloadProject(username || "MERITrove student", project, pinned)}><Download size={16} /> Download evidence page</button>
         </div>}
       </article>}
+    </section>
+    <section className="panel hiring-evidence" aria-labelledby="hiring-samples">
+      <h2 id="hiring-samples">Sample projects for the campus demo</h2>
+      <p>Illustrative projects show what a reviewer could inspect in a student’s Career Card.</p>
+      <div className="hiring-sample-grid">
+        {sampleProjects.map((sample) => <article className="hiring-project-preview" key={sample.title}>
+          <p className="eyebrow">Demo example</p>
+          <h3>{sample.title}</h3>
+          <p className="muted">{sample.skills}</p>
+          <p>{sample.problem}</p>
+          <details><summary>Review the sample evidence</summary>
+            <p><strong>Work delivered.</strong> {sample.work}</p>
+            <p><strong>What to check.</strong> {sample.evidence}</p>
+          </details>
+        </article>)}
+      </div>
     </section>
   </section>;
 }

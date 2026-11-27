@@ -30,3 +30,7 @@
   border-radius: 12px;
   overflow-wrap: anywhere;
 }
+
+.hiring-sample-grid { display: grid; width: 100%; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+.hiring-sample-grid summary { cursor: pointer; color: var(--accent); font-weight: 650; }
+.hiring-sample-grid details p { margin-top: 8px; }

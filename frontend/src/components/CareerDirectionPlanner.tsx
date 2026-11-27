@@ -39,6 +39,24 @@ const milestoneTasks: Record<string, string> = {
   "deploy-model": "ml-inference-api",
 };
 
+const firstSteps: Record<string, string> = {
+  "api-foundation": "Pick one campus workflow, such as booking a lab slot. Write down what one API request should take in and return.",
+  "data-model": "List the data your feature needs to remember. Start with one table and write one query you would actually use.",
+  "reliability": "Pick one input that should fail. Write a test for the expected error before changing the code.",
+  "project-story": "Write three sentences: the problem, what you built, and one decision you can explain.",
+  "project-defense": "Pick one design decision and explain aloud what you traded off and why.",
+  "data-question": "Pick one decision someone on campus needs to make. Write one question and one metric that would help.",
+  "sql-analysis": "Load a small sample of your dataset and check for missing values or duplicate rows.",
+  "insight-story": "Sketch one chart that answers your question. Write its takeaway as the title.",
+  "case-study": "Link the dataset and query, then write one finding and one caveat.",
+  "analysis-defense": "Explain one assumption in your analysis and what would change if it were wrong.",
+  "problem-baseline": "Write what the model should predict and choose one simple method to compare it against.",
+  "reproducible-model": "Reserve a test set and record one baseline result before tuning anything.",
+  "deploy-model": "Write down what one prediction request should take in and what the response should contain.",
+  "ml-evidence": "Put your metric, baseline, and one failure example side by side in your project notes.",
+  "ml-defense": "Choose one failed prediction and explain what it taught you about your model.",
+};
+
 function openMilestoneTask(milestone: CareerDirectionPlan["milestones"][number]) {
   navigate("missions", { task: milestoneTasks[milestone.key] });
 }
@@ -197,12 +215,12 @@ export function CareerDirectionPlanner({ profile }: PlannerProps) {
     }
   }
 
-  async function updateProgress(status: CareerMilestoneStatus) {
-    if (!token || !plan || !selectedMilestone || savingProgress) return;
+  async function updateProgress(status: CareerMilestoneStatus, milestoneId = selectedMilestone?.id) {
+    if (!token || !plan || milestoneId == null || savingProgress) return;
     setSavingProgress(true);
     setError("");
     try {
-      const response = await api.updateCareerMilestone(token, plan.id, selectedMilestone.id, status);
+      const response = await api.updateCareerMilestone(token, plan.id, milestoneId, status);
       setPlan(response.plan);
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : "Could not save milestone progress.");
@@ -266,6 +284,9 @@ export function CareerDirectionPlanner({ profile }: PlannerProps) {
 
   const next = plan.milestones.find((item) => item.status !== "completed") || plan.milestones[0];
   const active = selectedMilestone || next;
+  const upcoming = plan.milestones.find((item) => item.status !== "completed");
+  const completedCount = plan.milestones.filter((item) => item.status === "completed").length;
+  const weeks = [...new Set(plan.milestones.map((item) => item.planned_week))].sort((a, b) => a - b);
   return <section className="career-direction-workspace">
     <div className="planner-summary panel">
       <div className="planner-summary-main"><p className="eyebrow">Your Career Direction Plan</p><h2>{plan.goal.selected_role_label}</h2><p>{plan.role_reality.summary}</p><div className="planner-meta"><span><Target size={14} />Target {formatPlanDate(plan.goal.target_date)}</span><span><Map size={14} />{plan.goal.location}</span><span><BarChart3 size={14} />{plan.preparation.declared_hours_per_week} hrs/week</span>{plan.goal.employment_type && <span>{plan.goal.employment_type.replace("_", " ")}</span>}{plan.goal.hiring_channel && plan.goal.hiring_channel !== "unsure" && <span>{plan.goal.hiring_channel.replace("_", " ")}</span>}</div></div>
@@ -273,27 +294,29 @@ export function CareerDirectionPlanner({ profile }: PlannerProps) {
       <button className="ghost-button planner-rework" onClick={() => startEditing()}><RefreshCw size={16} />Change role or assumptions</button>
     </div>
 
-    {!plan.next_action && <p className="panel planner-next-action">You’ve checked off every milestone in this roadmap.</p>}
-    {plan.next_action && next && <section className="planner-next-action panel">
-      <div><p className="eyebrow">Week {next.planned_week} · Next milestone</p><h3>{next.title}</h3><p>{next.completion_condition}</p></div>
-      {milestoneTasks[next.key] ? <button className="dark-button" onClick={() => openMilestoneTask(next)}>Open related task <ArrowRight size={16} /></button>
-        : <button className="ghost-button" onClick={() => { setActiveMilestone(next.id); document.getElementById("weekly-check-in")?.scrollIntoView({ block: "start" }); }}>Open check-in <ArrowRight size={16} /></button>}
-    </section>}
+    <section className="planner-next-action panel" aria-labelledby="roadmap-focus">
+      <div><p className="eyebrow">Start here {upcoming && `· Week ${upcoming.planned_week}`}</p>
+        <h3 id="roadmap-focus">{upcoming?.title || "You’ve finished this roadmap"}</h3>
+        {upcoming && <><p>{firstSteps[upcoming.key] || upcoming.description}</p><p><strong>Done when:</strong> {upcoming.completion_condition}</p></>}
+      </div>
+      {upcoming && milestoneTasks[upcoming.key] && <button className="dark-button" onClick={() => openMilestoneTask(upcoming)}>Open related task <ArrowRight size={16} /></button>}
+      {!upcoming && <button className="dark-button" onClick={() => navigate("missions")}>Find your next project <ArrowRight size={16} /></button>}
+    </section>
 
-    <section className="planner-roadmap panel" id="weekly-check-in">
-      <div className="planner-section-heading"><div><p className="eyebrow">Weekly check-in</p><h3>Your next four weeks</h3></div></div>
+    <section className="planner-roadmap panel" aria-labelledby="weekly-check-in">
+      <div className="planner-section-heading"><div><p className="eyebrow">Weekly check-in</p><h3 id="weekly-check-in">Your weekly plan</h3></div><strong>{completedCount} of {plan.milestones.length} milestones done</strong></div>
       <ol className="campus-week-list">
-        {Array.from({ length: 4 }, (_, index) => (next?.planned_week || 1) + index).map((week) => {
-          const milestones = plan.milestones.filter((item) => item.planned_week === week);
-          return <li key={week}><strong>Week {week}</strong>{milestones.length ? milestones.map((item) => (
-            <div key={item.id}>
-              <span>{item.title} <small>· {item.status.replaceAll("_", " ")}</small></span>
-              <button className="link-button" onClick={() => { setActiveMilestone(item.id); document.getElementById("milestone-detail")?.scrollIntoView({ block: "center" }); }}>Open milestone</button>
+        {weeks.map((week) => <li key={week}><strong>Week {week}</strong>
+          {plan.milestones.filter((item) => item.planned_week === week).map((item) => <div key={item.id} className={item.id === upcoming?.id ? "campus-current-milestone" : undefined}>
+            <div><strong>{item.title}</strong><p>{item.completion_condition}</p></div>
+            <div className="campus-milestone-controls">
+              <small>{item.effort_hours}h estimated</small>
+              {item.status === "completed" ? <span><Check size={15} />Done</span> : <button className="ghost-button" disabled={savingProgress} onClick={() => void updateProgress("completed", item.id)}>Mark done <span className="sr-only">{item.title}</span></button>}
             </div>
-          )) : <p className="muted">Time to continue existing work.</p>}</li>;
-        })}
+          </div>)}
+        </li>)}
       </ol>
-      {active && <div id="milestone-detail" className="planner-milestone-detail"><div><h4>{active.title}</h4><p>{active.description}</p><p className="planner-completion"><Check size={15} />{active.completion_condition}</p></div><div className="planner-detail-actions"><span>{active.effort_hours} estimated hours</span>{milestoneTasks[active.key] && <button className="ghost-button" onClick={() => openMilestoneTask(active)}>Open related task</button>}{active.status !== "completed" && <button className="dark-button" disabled={savingProgress} onClick={() => void updateProgress("completed")}>Mark finished (self-reported)</button>}{active.status === "not_started" && <button className="ghost-button" disabled={savingProgress} onClick={() => void updateProgress("in_progress")}>Start working</button>}</div></div>}
+      <p className="muted">Check-ins are self-reported and saved to your roadmap.</p>
       {error && <p className="form-error" role="alert">{error}</p>}
     </section>
 
