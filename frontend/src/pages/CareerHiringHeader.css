@@ -34,3 +34,12 @@
 .hiring-sample-grid { display: grid; width: 100%; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
 .hiring-sample-grid summary { cursor: pointer; color: var(--accent); font-weight: 650; }
 .hiring-sample-grid details p { margin-top: 8px; }
+
+.hiring-opening-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); }
+.hiring-opening-grid article { align-content: start; }
+.hiring-offer, .hiring-match { color: var(--accent); font-weight: 700; }
+.hiring-criteria { display: grid; gap: 10px; margin: 4px 0; }
+.hiring-criteria > div { border-top: 1px solid var(--soft); padding-top: 8px; }
+.hiring-criteria dt { font-weight: 700; }
+.hiring-criteria dd { margin: 3px 0 0; }
+.hiring-criteria small { color: var(--muted); }

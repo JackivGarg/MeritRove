@@ -6,6 +6,7 @@ import { ErrorBlock, LoadingBlock } from "../components/StateBlock";
 import { safeProofUrl } from "../features/missions/proofResumeModel";
 import { navigate } from "../router";
 import type { CareerProofCard } from "../types";
+import { HiringOpenings } from "./HiringOpenings";
 import "./CareerHiringHeader.css";
 
 type SubmittedProject = CareerProofCard["proofs"][number];
@@ -88,6 +89,7 @@ export function HiringPage() {
 
   return <section className="page-grid future-page">
     <header className="career-hiring-header"><h1>Hiring</h1></header>
+    <HiringOpenings proof={proof} />
     <section className="panel hiring-evidence">
       <p className="eyebrow">Career Card</p>
       <h2>Share a project with a reviewer</h2>
