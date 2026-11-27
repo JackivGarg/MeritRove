@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 
 import { demoSubmission } from "../../data/demoProject";
 import { tasks, type TaskId } from "../../data/tasks";
@@ -17,6 +17,12 @@ export function SubmissionForm({ taskId, completed, onComplete }: SubmissionForm
   const [linkError, setLinkError] = useState(false);
   const [contributionError, setContributionError] = useState(false);
   const [feedback, setFeedback] = useState("");
+  const submittedInForm = useRef(false);
+  const confirmation = useRef<HTMLHeadingElement>(null);
+
+  useEffect(() => {
+    if (completed && submittedInForm.current) confirmation.current?.focus();
+  }, [completed]);
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -33,14 +39,17 @@ export function SubmissionForm({ taskId, completed, onComplete }: SubmissionForm
       return;
     }
     const submission = completeSubmission(taskId, draft);
-    if (submission) onComplete(submission);
+    if (submission) {
+      submittedInForm.current = true;
+      onComplete(submission);
+    }
     else setFeedback("This browser couldn’t save your submission. Copy your work or try again.");
   }
 
   if (completed) {
     return (
       <section className="panel" id="submission" aria-labelledby="submission-title">
-        <h2 id="submission-title">Project submitted</h2>
+        <h2 id="submission-title" ref={confirmation} tabIndex={-1}>Project submitted</h2>
         <p role="status">Your work for {tasks[taskId].title} is saved on this device.</p>
         <a href="#career-card">View your Career Card</a>
       </section>

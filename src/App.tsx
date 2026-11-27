@@ -33,6 +33,7 @@ export function App() {
   }
   return (
     <>
+      <a className="skip-link" href="#overview">Skip to content</a>
       <header className="site-header">
         <div className="wrap header-inner">
           <a className="wordmark" href="#overview">MERIT<span>rove</span></a>
@@ -44,7 +45,7 @@ export function App() {
           </nav>
         </div>
       </header>
-      <main className="wrap" id="overview">
+      <main className="wrap" id="overview" tabIndex={-1}>
         <section className="hero" aria-labelledby="page-title">
           <p className="eyebrow">Career preparation for university students</p>
           <h1 id="page-title">Turn practice into work you can show.</h1>

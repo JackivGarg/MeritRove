@@ -9,6 +9,8 @@
 body { margin: 0; }
 a { color: #00654f; }
 :focus-visible { outline: 3px solid #007e62; outline-offset: 4px; }
+.skip-link { position: fixed; top: .5rem; left: .5rem; z-index: 2; padding: .5rem 1rem; background: white; transform: translateY(-200%); }
+.skip-link:focus { transform: none; }
 .wrap { width: min(100% - 2rem, 66rem); margin-inline: auto; }
 .site-header { background: #fff; border-bottom: 1px solid #dce4da; }
 .header-inner { display: flex; flex-wrap: wrap; gap: .75rem 2rem; justify-content: space-between; align-items: center; padding-block: 1rem; }
