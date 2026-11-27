@@ -2,11 +2,13 @@ import { useState } from "react";
 
 import { tasks, type TaskId } from "../../data/tasks";
 import { contributionLimit, emptySubmissionDraft, projectUrlLimit } from "./submission";
+import { loadSubmissionDraft, saveSubmissionDraft } from "./submissionStorage";
 import { normalizeProjectUrl } from "./validateSubmission";
 
 export function SubmissionForm({ taskId }: { taskId: TaskId }) {
-  const [draft, setDraft] = useState(emptySubmissionDraft);
+  const [draft, setDraft] = useState(() => loadSubmissionDraft(taskId) ?? emptySubmissionDraft());
   const [linkError, setLinkError] = useState(false);
+  const [feedback, setFeedback] = useState("");
 
   return (
     <section className="panel" id="submission" aria-labelledby="submission-title">
@@ -21,6 +23,7 @@ export function SubmissionForm({ taskId }: { taskId: TaskId }) {
           onChange={(event) => {
             setDraft({ ...draft, projectUrl: event.target.value });
             setLinkError(false);
+            setFeedback("");
           }} />
         {linkError && <p className="goal-error" id="project-url-error" role="alert">Enter a valid HTTP or HTTPS link without login credentials.</p>}
         <div className="submission-field">
@@ -28,8 +31,17 @@ export function SubmissionForm({ taskId }: { taskId: TaskId }) {
           <textarea id="contribution" value={draft.contribution} required
             maxLength={contributionLimit} rows={4}
             placeholder="Describe your contribution and one decision you made."
-            onChange={(event) => setDraft({ ...draft, contribution: event.target.value })} />
+            onChange={(event) => {
+              setDraft({ ...draft, contribution: event.target.value });
+              setFeedback("");
+            }} />
         </div>
+        <div className="task-actions">
+          <button type="button" onClick={() => setFeedback(saveSubmissionDraft(taskId, draft)
+            ? "Draft saved on this device."
+            : "This browser couldn’t save your draft.")}>Save draft</button>
+        </div>
+        {feedback && <p role="status">{feedback}</p>}
       </form>
     </section>
   );
