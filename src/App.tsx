@@ -89,7 +89,7 @@ export function App() {
                 submission, ...previous.filter((item) => item.taskId !== submission.taskId),
               ])} />
           )}
-          <CareerCard />
+          <CareerCard submissions={submissions} />
         </div>
       </main>
     </>

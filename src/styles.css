@@ -50,3 +50,7 @@ textarea { min-height: 6rem; resize: vertical; }
 .career-card { border-top: 4px solid #007e62; }
 .career-card-header { padding-bottom: 1rem; border-bottom: 1px solid #dce4da; }
 .career-card-header h2 { font-size: clamp(1.6rem, 4vw, 2.4rem); letter-spacing: -.045em; }
+.panel .career-card-empty { margin-top: 1rem; }
+.career-projects { list-style: none; margin: 0; padding: 0; }
+.career-projects li { padding-block: 1rem; }
+.career-projects li + li { border-top: 1px solid #dce4da; }
