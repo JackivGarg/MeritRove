@@ -32,6 +32,8 @@ select, button { font: inherit; padding: .55rem .75rem; border-radius: .55rem; }
 select { border: 1px solid #82958a; width: min(100%, 22rem); background: white; }
 button { border: 1px solid #00654f; background: #00654f; color: white; cursor: pointer; font-weight: 650; }
 button:hover { background: #004b3a; }
+.secondary-button { background: white; color: #00654f; }
+.secondary-button:hover { background: #e6f1eb; }
 form [role="status"] { margin-top: .65rem; }
 .role-preview { margin-top: .8rem; padding: .85rem 1rem; border-left: 3px solid #007e62; background: #f0f7f2; }
 .role-preview p { margin-bottom: .3rem; }

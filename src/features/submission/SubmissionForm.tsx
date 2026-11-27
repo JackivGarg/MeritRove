@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from "react";
 
+import { demoSubmission } from "../../data/demoProject";
 import { tasks, type TaskId } from "../../data/tasks";
 import { contributionLimit, emptySubmissionDraft, projectUrlLimit, type ProjectSubmission } from "./submission";
 import { completeSubmission, loadSubmissionDraft, saveSubmissionDraft } from "./submissionStorage";
@@ -50,6 +51,14 @@ export function SubmissionForm({ taskId, completed, onComplete }: SubmissionForm
     <section className="panel" id="submission" aria-labelledby="submission-title">
       <h2 id="submission-title">Submit your project</h2>
       <p>{tasks[taskId].title}</p>
+      {taskId === "campus-events-api" && !draft.projectUrl && !draft.contribution && (
+        <p><button className="secondary-button" type="button" onClick={() => {
+          setDraft(demoSubmission);
+          setLinkError(false);
+          setContributionError(false);
+          setFeedback("Sample fields filled. Submit to see how the Career Card works.");
+        }}>Use sample project details</button></p>
+      )}
       <form onSubmit={submit} noValidate>
         <label htmlFor="project-url">Project link</label>
         <input id="project-url" type="url" required maxLength={projectUrlLimit}
