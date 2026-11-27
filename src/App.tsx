@@ -3,6 +3,7 @@ import { useState } from "react";
 import { GoalDraftForm } from "./GoalDraftForm";
 import { tasks, type TaskId } from "./data/tasks";
 import { matchTask } from "./features/tasks/matchTask";
+import { SubmissionForm } from "./features/submission/SubmissionForm";
 import { TaskBrief } from "./features/tasks/TaskBrief";
 import { loadCareerGoal, loadStartedTask, saveStartedTask } from "./lib/storage";
 import "./styles.css";
@@ -76,6 +77,7 @@ export function App() {
             )}
             {taskFeedback && <p className="task-feedback" role="status">{taskFeedback}</p>}
           </section>
+          {startedTaskId && <SubmissionForm key={startedTaskId} taskId={startedTaskId} />}
         </div>
       </main>
     </>
