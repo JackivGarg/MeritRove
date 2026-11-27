@@ -75,10 +75,12 @@ export function App() {
               </div>
             )}
             <TaskBrief taskId={shownTaskId} />
-            {!showSample && !isStarted && (
+            {shownSubmission && <p className="task-actions"><a href="#career-card">See the submitted project on your Career Card</a></p>}
+            {isStarted && !shownSubmission && <p className="task-actions"><a href="#submission">Continue to project submission</a></p>}
+            {!showSample && !isStarted && !shownSubmission && (
               <div className="task-actions">
-                <button type="button" onClick={startTask}>{startedTaskId ? "Replace active task" : "Start task"}</button>
-                {startedTaskId && <p>Starting this task replaces your current active task on this device.</p>}
+                <button type="button" onClick={startTask}>{startedTaskId && !activeSubmission ? "Switch active task" : "Start task"}</button>
+                {startedTaskId && !activeSubmission && <p>Saved drafts stay with their original task.</p>}
               </div>
             )}
             {taskFeedback && <p className="task-feedback" role="status">{taskFeedback}</p>}

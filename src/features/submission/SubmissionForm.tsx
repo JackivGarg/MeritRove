@@ -34,7 +34,7 @@ export function SubmissionForm({ taskId, completed, onComplete }: SubmissionForm
     }
     const submission = completeSubmission(taskId, draft);
     if (submission) onComplete(submission);
-    else setFeedback("This browser couldn’t save your submission. Your work is still in the form.");
+    else setFeedback("This browser couldn’t save your submission. Copy your work or try again.");
   }
 
   if (completed) {
