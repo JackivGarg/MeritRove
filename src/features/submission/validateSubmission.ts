@@ -1,4 +1,4 @@
-import { projectUrlLimit } from "./submission.ts";
+import { contributionLimit, projectUrlLimit } from "./submission.ts";
 
 export function normalizeProjectUrl(value: string): string | null {
   const trimmed = value.trim();
@@ -10,4 +10,9 @@ export function normalizeProjectUrl(value: string): string | null {
   } catch {
     return null;
   }
+}
+
+export function normalizeContribution(value: string): string | null {
+  const trimmed = value.trim();
+  return trimmed && trimmed.length <= contributionLimit ? trimmed : null;
 }

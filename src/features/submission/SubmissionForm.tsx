@@ -1,7 +1,7 @@
 import { useState } from "react";
 
 import { tasks, type TaskId } from "../../data/tasks";
-import { emptySubmissionDraft, projectUrlLimit } from "./submission";
+import { contributionLimit, emptySubmissionDraft, projectUrlLimit } from "./submission";
 import { normalizeProjectUrl } from "./validateSubmission";
 
 export function SubmissionForm({ taskId }: { taskId: TaskId }) {
@@ -23,6 +23,13 @@ export function SubmissionForm({ taskId }: { taskId: TaskId }) {
             setLinkError(false);
           }} />
         {linkError && <p className="goal-error" id="project-url-error" role="alert">Enter a valid HTTP or HTTPS link without login credentials.</p>}
+        <div className="submission-field">
+          <label htmlFor="contribution">What did you build?</label>
+          <textarea id="contribution" value={draft.contribution} required
+            maxLength={contributionLimit} rows={4}
+            placeholder="Describe your contribution and one decision you made."
+            onChange={(event) => setDraft({ ...draft, contribution: event.target.value })} />
+        </div>
       </form>
     </section>
   );
