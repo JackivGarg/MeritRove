@@ -1,0 +1,49 @@
+.meritrove-logo {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  white-space: nowrap;
+  text-align: left;
+}
+
+.meritrove-logo-wordmark {
+  color: #101111;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -1px;
+}
+
+.meritrove-logo-accent {
+  color: #0f8c68;
+}
+
+.meritrove-logo .meritrove-logo-tagline {
+  margin: 0;
+  color: #626862;
+  font-family: "Manrope", sans-serif;
+  font-size: 0.58rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.09em;
+}
+
+:root[data-theme="dark"] .meritrove-logo-wordmark {
+  color: #f4f6ff;
+}
+
+:root[data-theme="dark"] .meritrove-logo-accent {
+  color: #45c6a1;
+}
+
+:root[data-theme="dark"] .meritrove-logo .meritrove-logo-tagline {
+  color: #aeb9b4;
+}
+
+@media (max-width: 600px) {
+  .meritrove-logo-wordmark {
+    font-size: 1.25rem;
+  }
+}

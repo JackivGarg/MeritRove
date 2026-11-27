@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900">
+  <defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#183153"/></marker></defs>
+  <rect width="1400" height="900" fill="#f8fafc"/><style>.t{font-family:Arial,sans-serif;fill:#10233f}.h{font-size:42px;font-weight:700}.s{font-size:22px;font-weight:700}.b{font-size:19px}.box{fill:#fff;stroke:#183153;stroke-width:3;rx:18}.line{stroke:#183153;stroke-width:4;fill:none;marker-end:url(#a)}</style>
+  <text class="t h" x="700" y="62" text-anchor="middle">CURRENT VOICE SESSION FLOW</text>
+  <rect x="70" y="125" width="220" height="90" class="box" fill="#e8f2ff"/><text class="t s" x="180" y="178" text-anchor="middle">WebSocket starts</text>
+  <rect x="370" y="125" width="220" height="90" class="box"/><text class="t s" x="480" y="160" text-anchor="middle">Restore prepared</text><text class="t b" x="480" y="189" text-anchor="middle">and live state</text>
+  <rect x="670" y="125" width="220" height="90" class="box"/><text class="t s" x="780" y="160" text-anchor="middle">Graph greeting</text><text class="t b" x="780" y="189" text-anchor="middle">planner speaks</text>
+  <rect x="970" y="125" width="270" height="90" class="box" fill="#eaf8ef"/><text class="t s" x="1105" y="160" text-anchor="middle">Stream text + TTS</text><text class="t b" x="1105" y="189" text-anchor="middle">then listen</text>
+  <path class="line" d="M290 170 H370"/><path class="line" d="M590 170 H670"/><path class="line" d="M890 170 H970"/>
+  <rect x="80" y="340" width="220" height="90" class="box"/><text class="t s" x="190" y="375" text-anchor="middle">Audio frames</text><text class="t b" x="190" y="405" text-anchor="middle">dynamic VAD</text>
+  <rect x="380" y="340" width="220" height="90" class="box"/><text class="t s" x="490" y="375" text-anchor="middle">Whisper STT</text><text class="t b" x="490" y="405" text-anchor="middle">candidate text</text>
+  <rect x="680" y="340" width="220" height="90" class="box" fill="#fffbea"/><text class="t s" x="790" y="375" text-anchor="middle">Choose flow</text><text class="t b" x="790" y="405" text-anchor="middle">Normal or DSA</text>
+  <rect x="980" y="340" width="250" height="90" class="box" fill="#eaf8ef"/><text class="t s" x="1105" y="375" text-anchor="middle">Planner output</text><text class="t b" x="1105" y="405" text-anchor="middle">speak or silent</text>
+  <path class="line" d="M300 385 H380"/><path class="line" d="M600 385 H680"/><path class="line" d="M900 385 H980"/>
+  <path class="line" d="M1105 430 V505 H190 V430"/>
+  <rect x="120" y="570" width="500" height="180" class="box" fill="#ffecec"/><text class="t s" x="370" y="615" text-anchor="middle">INTERRUPTION PATH</text><text class="t b" x="370" y="655" text-anchor="middle">Candidate interrupts while AI thinks or speaks</text><text class="t b" x="370" y="690" text-anchor="middle">Clear stale output → combine answer → retry</text><text class="t b" x="370" y="725" text-anchor="middle">Branch checkpoint thread to avoid state corruption</text>
+  <rect x="780" y="570" width="500" height="180" class="box" fill="#f2ebff"/><text class="t s" x="1030" y="615" text-anchor="middle">SIDE CHANNELS</text><text class="t b" x="1030" y="655" text-anchor="middle">Append transcript + runtime events</text><text class="t b" x="1030" y="690" text-anchor="middle">Checkpoint recoverable state</text><text class="t b" x="1030" y="725" text-anchor="middle">Flush behavior insights asynchronously</text>
+  <text class="t b" x="700" y="835" text-anchor="middle">Loop continues until explicit interview completion or WebSocket closure</text>
+</svg>

@@ -1,0 +1,1 @@
+"""Candidate profile API module."""

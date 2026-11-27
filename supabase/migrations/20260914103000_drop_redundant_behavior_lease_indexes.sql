@@ -1,0 +1,4 @@
+drop index if exists public.ix_candidate_memory_behavior_processing_token;
+drop index if exists public.ix_candidate_memory_behavior_processing_expires_at;
+drop index if exists public.ix_user_behavior_raw_processing_token;
+drop index if exists public.ix_user_behavior_raw_processing_started_at;

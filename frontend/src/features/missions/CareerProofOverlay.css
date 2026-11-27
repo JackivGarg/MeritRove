@@ -1,0 +1,137 @@
+.career-proof-overlay {
+  position: fixed;
+  z-index: 110;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: clamp(12px, 3vw, 32px);
+  overflow: auto;
+  background: rgba(17, 15, 25, .42);
+  backdrop-filter: blur(14px) saturate(.78);
+  -webkit-backdrop-filter: blur(14px) saturate(.78);
+}
+
+.career-proof-overlay-dialog {
+  width: min(1180px, 100%);
+  max-height: min(920px, calc(100dvh - 24px));
+  overflow: auto;
+  padding: clamp(22px, 2.5vw, 30px) clamp(15px, 2.5vw, 27px) clamp(9px, 1vw, 14px);
+  border: 1px solid var(--proof-line, rgba(255, 255, 255, .74));
+  border-radius: 23px;
+  background: linear-gradient(145deg, var(--proof-surface, rgba(244, 244, 248, .96)), var(--proof-soft, rgba(222, 222, 230, .93)));
+  box-shadow: 0 30px 90px rgba(4, 3, 10, .36), inset 0 1px var(--proof-line, rgba(255, 255, 255, .92));
+}
+
+.career-proof-overlay-toolbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0 0 22px;
+}
+
+.career-proof-overlay-toolbar h2 {
+  margin: 0;
+  color: var(--proof-ink, #2d2537);
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(1.1rem, 2vw, 1.42rem);
+  letter-spacing: -.035em;
+}
+
+.career-proof-overlay-kicker { margin-bottom: 4px; }
+.career-proof-overlay-actions { display: flex; align-items: center; gap: 8px; }
+
+.career-proof-edit-button,
+.career-proof-close-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  border: 1px solid var(--proof-accent, rgba(93, 75, 121, .22));
+  border-radius: 9px;
+  background: var(--proof-surface, rgba(255, 255, 255, .65));
+  color: var(--proof-ink, #4d3a61);
+  font: inherit;
+  font-size: .73rem;
+  font-weight: 850;
+  cursor: pointer;
+}
+
+.career-proof-edit-button { padding: 0 11px; }
+.career-proof-close-button { width: 36px; padding: 0; }
+.career-proof-edit-button:hover,
+.career-proof-close-button:hover,
+.career-proof-edit-button.selected { border-color: var(--proof-accent, #8550bb); background: var(--proof-surface, #f1e8fa); color: var(--proof-accent, #6d349f); }
+
+.career-proof-editor {
+  display: grid;
+  grid-template-columns: minmax(220px, .86fr) minmax(250px, 1fr) minmax(250px, 1fr);
+  gap: 16px;
+  align-items: start;
+  margin: 0 0 17px;
+  padding: 17px;
+  border: 1px solid var(--proof-accent, rgba(123, 73, 177, .2));
+  border-radius: 14px;
+  background: var(--proof-surface, rgba(252, 249, 255, .72));
+}
+
+.career-proof-editor h3 { margin: 3px 0 6px; color: var(--proof-ink, #342541); font-family: "Space Grotesk", sans-serif; font-size: 1.02rem; }
+.career-proof-editor p:not(.eyebrow) { margin: 0; color: var(--proof-muted, #6b6274); font-size: .74rem; line-height: 1.5; }
+.career-proof-editor label { display: grid; gap: 6px; color: var(--proof-ink, #4a3d56); font-size: .72rem; font-weight: 850; }
+.career-proof-editor textarea { width: 100%; min-height: 84px; resize: vertical; box-sizing: border-box; padding: 10px; border: 1px solid var(--proof-line, rgba(92, 77, 117, .24)); border-radius: 8px; background: var(--proof-surface, rgba(255, 255, 255, .75)); color: var(--proof-ink, #31283b); font: inherit; font-size: .77rem; line-height: 1.5; }
+.career-proof-editor textarea:focus { outline: 2px solid var(--proof-accent, rgba(135, 78, 191, .3)); border-color: var(--proof-accent, #8750bf); }
+
+.career-proof-public-toggle { grid-template-columns: 17px minmax(0, 1fr); align-items: start; }
+.career-proof-public-toggle input { margin: 2px 0 0; accent-color: #8750bf; }
+.career-proof-public-toggle span { display: grid; gap: 3px; }
+.career-proof-public-toggle small { color: var(--proof-muted, #776e81); font-size: .68rem; font-weight: 500; line-height: 1.4; }
+
+.career-proof-section-order { display: grid; gap: 8px; }
+.career-proof-section-order > strong { color: var(--proof-ink, #4b3e59); font-size: .72rem; }
+.career-proof-section-order ol { display: grid; gap: 5px; margin: 0; padding: 0; list-style: none; }
+.career-proof-section-order li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 8px; border: 1px solid var(--proof-line, rgba(92, 77, 117, .14)); border-radius: 7px; background: var(--proof-surface, rgba(255, 255, 255, .55)); color: var(--proof-ink, #55475f); font-size: .71rem; font-weight: 750; }
+.career-proof-section-order li div { display: inline-flex; gap: 3px; }
+.career-proof-section-order button { display: grid; width: 25px; height: 25px; place-items: center; padding: 0; border: 1px solid var(--proof-line, rgba(92, 77, 117, .2)); border-radius: 6px; background: var(--proof-surface, #fff); color: var(--proof-accent, #7040a3); cursor: pointer; }
+.career-proof-section-order button:disabled { opacity: .35; cursor: default; }
+.career-proof-editor-actions { display: flex; grid-column: 2 / -1; justify-content: flex-end; gap: 8px; }
+.career-proof-editor-actions .ghost-button,
+.career-proof-editor-actions .dark-button { min-height: 35px; font-size: .72rem; }
+.career-proof-overlay-error { margin: 0 0 14px; }
+
+.career-card-launch-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 18px;
+  padding: 10px 12px;
+  border: 1px solid var(--proof-accent, rgba(126, 78, 181, .33));
+  border-radius: 9px;
+  background: var(--proof-surface, rgba(247, 242, 253, .84));
+  color: var(--proof-accent, #6f3ba3);
+  font: inherit;
+  font-size: .76rem;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.career-card-launch-button:hover { border-color: var(--proof-accent, #7d45b5); background: var(--proof-soft, #eee3fa); }
+
+@media (max-width: 850px) {
+  .career-proof-editor { grid-template-columns: 1fr 1fr; }
+  .career-proof-editor > :first-child { grid-column: 1 / -1; }
+}
+
+@media (max-width: 600px) {
+  .career-proof-overlay { padding: 0; place-items: end center; }
+  .career-proof-overlay-dialog { max-height: calc(100dvh - 8px); padding-bottom: 8px; border-radius: 21px 21px 0 0; }
+  .career-proof-overlay-toolbar { align-items: center; }
+  .career-proof-edit-button { width: 36px; padding: 0; font-size: 0; }
+  .career-proof-edit-button svg { width: 17px; height: 17px; }
+  .career-proof-editor { grid-template-columns: 1fr; }
+  .career-proof-editor-actions { grid-column: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .career-proof-overlay { backdrop-filter: none; -webkit-backdrop-filter: none; }
+}

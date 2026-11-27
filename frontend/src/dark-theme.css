@@ -1,0 +1,121 @@
+/* Theme repairs shared by the authenticated workspace and public dialogs. */
+:root[data-theme="dark"] {
+  --action-bg: #e4eaf5;
+  --action-ink: #121722;
+  --warning-bg: #342c1a;
+  --warning-ink: #f1d48c;
+  --error-bg: #352025;
+  --error-line: #754047;
+  --info-bg: #1c2a40;
+  --proof-surface: #201c29;
+  --proof-soft: #292332;
+  --proof-ink: #f3edf8;
+  --proof-muted: #c0b2cc;
+  --proof-accent: #d2aaf0;
+  --proof-line: #493c55;
+  --proof-on-accent: #241a30;
+}
+
+:root[data-theme="dark"] :is(.user-pill, .user-badge, .modal-close,
+  .detail-panel, .selector-card, .session-row, .round-row, .topic-pill,
+  .transcript-panel, .live-side-panel, .post-interview, .transcript-message,
+  .side-card, .report-tabs, .report-card, .chat-panel, .admin-card,
+  .auth-dialog, .composer, .leetcode-tabs, .mode-choice, .builder-progress span,
+  .dashboard-strip > div) {
+  background: var(--paper);
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+:root[data-theme="dark"] .user-pill-text { color: var(--ink); }
+:root[data-theme="dark"] .nav-button { color: var(--muted); }
+:root[data-theme="dark"] .user-badge { background: var(--soft); }
+:root[data-theme="dark"] .auth-dialog { border: 1px solid var(--line); }
+
+:root[data-theme="dark"] :is(.dark-button, .danger-button) {
+  background: var(--action-bg);
+  color: var(--action-ink);
+  border-color: transparent;
+}
+:root[data-theme="dark"] .danger-button { background: var(--danger); }
+:root[data-theme="dark"] .dark-button:hover:not(:disabled) { background: #fff; }
+:root[data-theme="dark"] :is(.nav-button.active, .nav-button:hover,
+  .report-tabs button.active, .leetcode-tabs button.selected, .leetcode-tabs button:hover) {
+  background: var(--soft);
+  color: var(--ink);
+}
+
+:root[data-theme="dark"] .selector-card.selected {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  box-shadow: inset 4px 0 0 var(--accent);
+}
+:root[data-theme="dark"] .mode-choice.selected {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  box-shadow: inset 0 -3px 0 var(--accent);
+}
+:root[data-theme="dark"] .mode-choice:hover { border-color: var(--accent); }
+:root[data-theme="dark"] .builder-progress span.done { background: var(--accent-soft); color: var(--accent); }
+:root[data-theme="dark"] .profile-card em { color: var(--action-ink); }
+:root[data-theme="dark"] :is(.selector-card:hover, .session-row:hover) {
+  border-color: var(--accent);
+}
+:root[data-theme="dark"] .score-card { background: var(--soft); }
+:root[data-theme="dark"] .report-card.primary {
+  background: var(--dark-2);
+  color: var(--ink);
+}
+:root[data-theme="dark"] .report-card.primary .score-card { background: var(--soft); }
+:root[data-theme="dark"] :is(.report-card.primary p, .report-card.primary .eyebrow) { color: var(--muted); }
+:root[data-theme="dark"] .transcript-message.user { background: var(--accent-soft); }
+:root[data-theme="dark"] .transcript-message.system { background: var(--soft); }
+
+:root[data-theme="dark"] :is(.state-block.error, .form-error, .chat-item.error, .resume-message.error) {
+  background: var(--error-bg);
+  border-color: var(--error-line);
+  color: var(--danger);
+}
+:root[data-theme="dark"] :is(.session-status.active, .session-status.prepared,
+  .leetcode-profile-meta > span.preview, .career-learning-note) {
+  background: var(--warning-bg);
+  color: var(--warning-ink);
+  border-color: var(--warning-ink);
+}
+:root[data-theme="dark"] .leetcode-pattern-status.developing {
+  background: var(--info-bg);
+  color: var(--accent-2);
+}
+:root[data-theme="dark"] .leetcode-submission-table .other { color: var(--warning-ink); }
+:root[data-theme="dark"] .planner-timeline li.completed .planner-node {
+  background: var(--accent);
+  color: var(--action-ink);
+  border-color: var(--accent);
+}
+:root[data-theme="dark"] .community-chip-icon {
+  background: color-mix(in srgb, var(--community-color, var(--accent)) 18%, var(--paper));
+  color: color-mix(in srgb, var(--community-color, var(--accent)) 45%, var(--ink));
+}
+:root[data-theme="dark"] .community-header span { color: color-mix(in srgb, var(--community-color) 45%, var(--ink)); }
+:root[data-theme="dark"] .post-community { color: color-mix(in srgb, var(--post-community-color) 45%, var(--ink)); }
+:root[data-theme="dark"] .home-dashboard-profile-icon.leetcode { background: var(--warning-bg); }
+:root[data-theme="dark"] .spinner { border-top-color: var(--accent); }
+:root[data-theme="dark"] :is(input, textarea)::placeholder { color: var(--muted); opacity: 1; }
+:root[data-theme="dark"] :is(input, textarea, select) { accent-color: var(--accent); }
+:root[data-theme="dark"] :is(button, a, input, textarea, select):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* The coding room is deliberately dark in either app theme. */
+:root[data-theme="dark"] :is(.code-editor, .explanation-editor) {
+  background: #0a0f0f;
+  color: #ecf3f1;
+  border-color: #303d3b;
+}
+:root[data-theme="dark"] .proof-library-search input { background: transparent; }
+:root[data-theme="dark"] .career-card-miniature-viewport { border-color: var(--proof-line); }
+:root[data-theme="dark"] :is(.task-review-strip > svg, .task-plan-note svg,
+  .task-verification.attention > div > svg, .task-verification li.fail > svg) { color: var(--warning-ink); }
+:root[data-theme="dark"] .task-cadence-switch button.selected { background: var(--paper); color: var(--ink); }
+:root[data-theme="dark"] .task-cadence-switch button.selected span { color: var(--muted); }

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="980" viewBox="0 0 1400 980">
+  <defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#183153"/></marker></defs><rect width="1400" height="980" fill="#f8fafc"/>
+  <style>.t{font-family:Arial,sans-serif;fill:#10233f}.h{font-size:42px;font-weight:700}.s{font-size:20px;font-weight:700}.b{font-size:17px}.box{fill:#fff;stroke:#183153;stroke-width:3;rx:18}.line{stroke:#183153;stroke-width:4;fill:none;marker-end:url(#a)}</style>
+  <text class="t h" x="700" y="62" text-anchor="middle">CURRENT DSA / LEETCODE FLOW</text>
+  <rect x="80" y="110" width="260" height="95" class="box" fill="#e8f2ff"/><text class="t s" x="210" y="147" text-anchor="middle">Prepare before live</text><text class="t b" x="210" y="177" text-anchor="middle">select question + 2B analysis</text>
+  <rect x="420" y="110" width="260" height="95" class="box"/><text class="t s" x="550" y="147" text-anchor="middle">Planner introduction</text><text class="t b" x="550" y="177" text-anchor="middle">explain + clarification</text>
+  <rect x="760" y="110" width="260" height="95" class="box"/><text class="t s" x="890" y="147" text-anchor="middle">Approach discussion</text><text class="t b" x="890" y="177" text-anchor="middle">short pre-coding window</text>
+  <rect x="1100" y="110" width="230" height="95" class="box" fill="#eaf8ef"/><text class="t s" x="1215" y="147" text-anchor="middle">Mode switch</text><text class="t b" x="1215" y="177" text-anchor="middle">workspace opens</text>
+  <path class="line" d="M340 158 H420"/><path class="line" d="M680 158 H760"/><path class="line" d="M1020 158 H1100"/>
+  <rect x="450" y="285" width="500" height="95" class="box" fill="#eaf8ef"/><text class="t s" x="700" y="322" text-anchor="middle">ACTIVE CODING — SILENCE IS DEFAULT</text><text class="t b" x="700" y="352" text-anchor="middle">Planner is the only component allowed to speak</text>
+  <rect x="65" y="470" width="260" height="105" class="box"/><text class="t s" x="195" y="507" text-anchor="middle">Candidate speech</text><text class="t b" x="195" y="538" text-anchor="middle">question / help / narration</text>
+  <rect x="390" y="470" width="260" height="105" class="box"/><text class="t s" x="520" y="507" text-anchor="middle">30-sec snapshot</text><text class="t b" x="520" y="538" text-anchor="middle">private 2B code observer</text>
+  <rect x="715" y="470" width="260" height="105" class="box"/><text class="t s" x="845" y="507" text-anchor="middle">Run failure</text><text class="t b" x="845" y="538" text-anchor="middle">private error analysis</text>
+  <rect x="1040" y="470" width="290" height="105" class="box" fill="#fffbea"/><text class="t s" x="1185" y="507" text-anchor="middle">Final submit passes</text><text class="t b" x="1185" y="538" text-anchor="middle">optimization review</text>
+  <path class="line" d="M700 380 V425 H195 V470"/><path class="line" d="M700 425 H520 V470"/><path class="line" d="M700 425 H845 V470"/><path class="line" d="M700 425 H1185 V470"/>
+  <rect x="390" y="670" width="620" height="110" class="box" fill="#f2ebff"/><text class="t s" x="700" y="707" text-anchor="middle">PLANNER DECISION</text><text class="t b" x="700" y="739" text-anchor="middle">silent • speak concisely • call private DSA helper</text><text class="t b" x="700" y="766" text-anchor="middle">observer hint requires usefulness + freshness + 90-sec cooldown</text>
+  <path class="line" d="M195 575 V625 H700 V670"/><path class="line" d="M520 575 V625 H700"/><path class="line" d="M845 575 V625 H700"/><path class="line" d="M1185 575 V625 H700"/>
+  <rect x="360" y="855" width="300" height="80" class="box"/><text class="t s" x="510" y="888" text-anchor="middle">Continue coding</text><text class="t b" x="510" y="916" text-anchor="middle">loop back silently</text>
+  <rect x="740" y="855" width="300" height="80" class="box" fill="#eaf8ef"/><text class="t s" x="890" y="888" text-anchor="middle">Final discussion</text><text class="t b" x="890" y="916" text-anchor="middle">complete DSA segment</text>
+  <path class="line" d="M620 780 L510 855"/><path class="line" d="M780 780 L890 855"/>
+</svg>

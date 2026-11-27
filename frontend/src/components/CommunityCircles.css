@@ -1,0 +1,108 @@
+/* A single, theme-aware palette for circle discovery and its workspace. */
+:root .community-page {
+  --circle-accent: var(--ink);
+}
+
+:root .community-page .community-directory,
+:root .community-page .circle-discovery-search,
+:root .community-page .circle-card {
+  box-shadow: none;
+}
+
+:root .community-page .community-directory button > i {
+  background: var(--line) !important;
+  width: 3px;
+}
+
+:root .community-page .circle-card {
+  padding-left: 16px;
+  transition: border-color 160ms ease;
+}
+
+:root .community-page .circle-card::before,
+:root .community-page .circle-workspace-hero::after {
+  display: none;
+}
+
+:root .community-page .circle-card:hover {
+  border-color: color-mix(in srgb, var(--ink) 25%, var(--line));
+  box-shadow: none;
+}
+
+:root .community-page .circle-motto {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+:root[data-theme] .community-page .circle-status,
+:root[data-theme] .community-page .circle-visibility,
+:root[data-theme] .community-page .circle-private-note {
+  background: var(--soft);
+  color: var(--muted);
+  text-transform: none;
+  font-weight: 600;
+}
+
+:root[data-theme] .community-page .circle-status.eligible {
+  background: color-mix(in srgb, var(--accent) 9%, var(--paper));
+  color: var(--accent);
+}
+
+:root .community-page .circle-match strong,
+:root .community-page .circle-fit-score strong {
+  color: var(--ink);
+}
+
+:root .community-page .circle-match-track {
+  background: var(--line);
+}
+
+:root .community-page .circle-match-track i {
+  min-width: 0;
+  background: var(--ink);
+  opacity: .65;
+}
+
+:root .community-page .circle-eligibility-reason {
+  background: var(--soft);
+  border-left: 2px solid var(--line);
+  color: var(--muted);
+}
+
+:root .community-page .circle-owner > span,
+:root .community-page .circle-members-list > div > span,
+:root .community-page .circle-message-list article > div > span {
+  background: var(--soft);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+:root .community-page .circle-open-access,
+:root .community-page .circle-growth-list svg {
+  color: var(--muted);
+}
+
+:root .community-page .circle-discovery-search label {
+  border-color: var(--line);
+  color: var(--muted);
+}
+
+:root .community-page .circle-discovery-search label:focus-within {
+  border-color: var(--accent);
+  outline: 2px solid color-mix(in srgb, var(--accent) 18%, transparent);
+  outline-offset: 2px;
+}
+
+:root .community-page .circle-discovery-search label > span {
+  background: var(--soft);
+  color: var(--muted);
+}
+
+:root[data-theme] .community-page .circle-workspace-hero {
+  background: var(--paper);
+  border-color: var(--line);
+}
+
+:root .community-page .circle-private-note {
+  border-color: var(--line);
+}

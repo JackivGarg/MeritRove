@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900">
+  <defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#183153"/></marker></defs><rect width="1400" height="900" fill="#f8fafc"/>
+  <style>.t{font-family:Arial,sans-serif;fill:#10233f}.h{font-size:42px;font-weight:700}.s{font-size:21px;font-weight:700}.b{font-size:18px}.box{fill:#fff;stroke:#183153;stroke-width:3;rx:18}.line{stroke:#183153;stroke-width:4;fill:none;marker-end:url(#a)}</style>
+  <text class="t h" x="700" y="62" text-anchor="middle">CURRENT HYBRID INTERVIEW FLOW</text>
+  <rect x="80" y="125" width="250" height="95" class="box" fill="#e8f2ff"/><text class="t s" x="205" y="162" text-anchor="middle">Prepare interview</text><text class="t b" x="205" y="192" text-anchor="middle">normal topics + one DSA topic</text>
+  <rect x="420" y="125" width="250" height="95" class="box"/><text class="t s" x="545" y="162" text-anchor="middle">Preselect DSA problem</text><text class="t b" x="545" y="192" text-anchor="middle">private analysis before start</text>
+  <rect x="760" y="125" width="250" height="95" class="box" fill="#e8f2ff"/><text class="t s" x="885" y="162" text-anchor="middle">Run Normal Flow</text><text class="t b" x="885" y="192" text-anchor="middle">grade and cover topics</text>
+  <rect x="1100" y="125" width="230" height="95" class="box" fill="#fffbea"/><text class="t s" x="1215" y="162" text-anchor="middle">Reach DSA topic</text><text class="t b" x="1215" y="192" text-anchor="middle">router advances</text>
+  <path class="line" d="M330 173 H420"/><path class="line" d="M670 173 H760"/><path class="line" d="M1010 173 H1100"/>
+  <rect x="990" y="340" width="340" height="105" class="box" fill="#f2ebff"/><text class="t s" x="1160" y="378" text-anchor="middle">Voice runtime transition</text><text class="t b" x="1160" y="409" text-anchor="middle">prepare phase → mode switch</text>
+  <rect x="540" y="340" width="340" height="105" class="box" fill="#eaf8ef"/><text class="t s" x="710" y="378" text-anchor="middle">Run DSA Flow</text><text class="t b" x="710" y="409" text-anchor="middle">clarify → code → submit</text>
+  <rect x="90" y="340" width="340" height="105" class="box"/><text class="t s" x="260" y="378" text-anchor="middle">DSA segment complete</text><text class="t b" x="260" y="409" text-anchor="middle">runtime chooses continuation</text>
+  <path class="line" d="M1215 220 V340"/><path class="line" d="M990 393 H880"/><path class="line" d="M540 393 H430"/>
+  <rect x="215" y="580" width="350" height="110" class="box" fill="#e8f2ff"/><text class="t s" x="390" y="620" text-anchor="middle">continue_normal</text><text class="t b" x="390" y="652" text-anchor="middle">stage next uncovered topic</text><text class="t b" x="390" y="678" text-anchor="middle">then resume Normal Flow</text>
+  <rect x="835" y="580" width="350" height="110" class="box" fill="#ffecec"/><text class="t s" x="1010" y="620" text-anchor="middle">end_interview</text><text class="t b" x="1010" y="652" text-anchor="middle">send completion event</text><text class="t b" x="1010" y="678" text-anchor="middle">report remains asynchronous</text>
+  <path class="line" d="M260 445 V520 H390 V580"/><path class="line" d="M260 520 H1010 V580"/>
+  <path class="line" d="M390 690 V790 H885 V220"/>
+  <text class="t b" x="700" y="850" text-anchor="middle">Today, Hybrid is coordinated mainly by voice_handler around the shared graph</text>
+</svg>

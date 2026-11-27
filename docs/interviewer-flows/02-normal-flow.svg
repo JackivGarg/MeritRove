@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="860" viewBox="0 0 1400 860">
+  <defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#183153"/></marker></defs><rect width="1400" height="860" fill="#f8fafc"/>
+  <style>.t{font-family:Arial,sans-serif;fill:#10233f}.h{font-size:42px;font-weight:700}.s{font-size:21px;font-weight:700}.b{font-size:18px}.box{fill:#fff;stroke:#183153;stroke-width:3;rx:18}.line{stroke:#183153;stroke-width:4;fill:none;marker-end:url(#a)}</style>
+  <text class="t h" x="700" y="62" text-anchor="middle">CURRENT NORMAL INTERVIEW FLOW</text>
+  <rect x="65" y="125" width="200" height="85" class="box" fill="#e8f2ff"/><text class="t s" x="165" y="177" text-anchor="middle">START</text>
+  <rect x="335" y="125" width="220" height="85" class="box"/><text class="t s" x="445" y="177" text-anchor="middle">Greeting setup</text>
+  <rect x="625" y="125" width="220" height="85" class="box" fill="#eaf8ef"/><text class="t s" x="735" y="160" text-anchor="middle">Planner asks</text><text class="t b" x="735" y="188" text-anchor="middle">first question</text>
+  <rect x="915" y="125" width="250" height="85" class="box"/><text class="t s" x="1040" y="160" text-anchor="middle">Candidate answers</text><text class="t b" x="1040" y="188" text-anchor="middle">next graph turn</text>
+  <path class="line" d="M265 168 H335"/><path class="line" d="M555 168 H625"/><path class="line" d="M845 168 H915"/>
+  <rect x="90" y="340" width="215" height="90" class="box"/><text class="t s" x="198" y="377" text-anchor="middle">Grader</text><text class="t b" x="198" y="406" text-anchor="middle">score 0–10</text>
+  <rect x="385" y="340" width="215" height="90" class="box" fill="#fffbea"/><text class="t s" x="493" y="377" text-anchor="middle">Router</text><text class="t b" x="493" y="406" text-anchor="middle">threshold + turns</text>
+  <path class="line" d="M1040 210 V275 H198 V340"/><path class="line" d="M305 385 H385"/>
+  <rect x="700" y="280" width="250" height="90" class="box" fill="#ffecec"/><text class="t s" x="825" y="318" text-anchor="middle">Below threshold</text><text class="t b" x="825" y="347" text-anchor="middle">and turns remain</text>
+  <rect x="700" y="410" width="250" height="90" class="box" fill="#e8f2ff"/><text class="t s" x="825" y="448" text-anchor="middle">Topic complete</text><text class="t b" x="825" y="477" text-anchor="middle">or max 3 turns</text>
+  <rect x="700" y="540" width="250" height="90" class="box" fill="#f2ebff"/><text class="t s" x="825" y="578" text-anchor="middle">Final topic</text><text class="t b" x="825" y="607" text-anchor="middle">is complete</text>
+  <path class="line" d="M600 385 H650 V325 H700"/><path class="line" d="M600 385 H650 V455 H700"/><path class="line" d="M600 385 H650 V585 H700"/>
+  <rect x="1040" y="280" width="280" height="90" class="box"/><text class="t s" x="1180" y="318" text-anchor="middle">Question generator</text><text class="t b" x="1180" y="347" text-anchor="middle">targeted follow-up</text>
+  <rect x="1040" y="410" width="280" height="90" class="box"/><text class="t s" x="1180" y="448" text-anchor="middle">Next topic</text><text class="t b" x="1180" y="477" text-anchor="middle">primary question</text>
+  <rect x="1040" y="540" width="280" height="90" class="box"/><text class="t s" x="1180" y="578" text-anchor="middle">Farewell planner</text><text class="t b" x="1180" y="607" text-anchor="middle">→ end node</text>
+  <path class="line" d="M950 325 H1040"/><path class="line" d="M950 455 H1040"/><path class="line" d="M950 585 H1040"/>
+  <path class="line" d="M1180 370 V740 H1040 V210"/><path class="line" d="M1180 500 V740 H1040 V210"/>
+  <text class="t b" x="700" y="815" text-anchor="middle">Optional stretch question is allowed after a very strong answer and does not penalize failure</text>
+</svg>

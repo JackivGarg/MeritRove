@@ -1,6 +1,64 @@
-node_modules/
-dist/
-*.tsbuildinfo
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Local Codex tooling
+.agents/
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Environment files
 .env
-.env.*
-!.env.example
+.env.local
+.env.*.local
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs and generated runtime artifacts
+*.log
+backend/logs/
+backend/uploads/
+backend/evaluations/
+
+# Generated presentation artifacts
+presentation_build/
+
+# Streamlit
+.streamlit/secrets.toml
+
+# Frontend
+frontend/node_modules/
+
+# Generated presentation dependencies
+presentation_build/node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/*.tsbuildinfo
+
+# Supabase CLI local state
+supabase/.temp/
+
+# Editors and IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini

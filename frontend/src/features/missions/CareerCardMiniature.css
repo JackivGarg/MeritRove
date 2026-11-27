@@ -1,0 +1,31 @@
+.career-card-miniature { display: grid; gap: 15px; min-width: 0; margin-top: 17px; }
+.career-card-miniature-viewport {
+  position: relative;
+  width: 100%;
+  height: 360px;
+  overflow: hidden;
+  border: 1px solid var(--proof-line, #ddd3e8);
+  border-radius: 6px;
+  background: var(--proof-surface, #f5f3f8);
+}
+.career-card-miniature-content { position: absolute; width: 900px; transform-origin: top left; pointer-events: none; }
+.career-card-miniature .proof-resume { gap: 19px; }
+.career-card-miniature-hit { position: absolute; z-index: 1; inset: 0; width: 100%; border: 0; background: transparent; cursor: pointer; transition: box-shadow 180ms ease; }
+.career-card-miniature-hit:hover { box-shadow: inset 0 0 0 2px #9565bc; }
+.career-card-miniature-details { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-width: 0; }
+.career-card-miniature-details > div { display: grid; min-width: 0; gap: 4px; }
+.career-card-miniature-details strong { color: var(--ink); font: 700 1.05rem "Space Grotesk", sans-serif; }
+.career-card-miniature-details small { color: var(--muted); font-size: .8rem; line-height: 1.5; }
+.career-card-miniature-details > button { display: inline-flex; align-items: center; gap: 6px; flex: 0 0 auto; padding: 8px 0; border: 0; background: none; color: var(--accent); font-size: .85rem; font-weight: 800; }
+.career-card-miniature-details > button:hover { text-decoration: underline; }
+@media (max-width: 1050px) { .career-card-miniature-viewport { height: 340px; } }
+@media (max-width: 760px) {
+  .career-card-miniature { grid-template-columns: minmax(0, 200px) minmax(0, 1fr); align-items: center; gap: 24px; }
+  .career-card-miniature-viewport { height: 290px; }
+  .career-card-miniature-details { flex-direction: column; align-items: start; gap: 15px; }
+}
+@media (max-width: 480px) {
+  .career-card-miniature { grid-template-columns: minmax(0, 170px) minmax(0, 1fr); gap: 17px; }
+  .career-card-miniature-viewport { height: 260px; }
+}
+@media (prefers-reduced-motion: reduce) { .career-card-miniature-hit { transition: none; } }
