@@ -114,6 +114,19 @@ class CareerMissionTests(unittest.TestCase):
         self.session.refresh(submission)
         return submission
 
+    def test_dashboard_keeps_active_assignment_after_role_change(self):
+        assignment = claim_mission(self.session, self.student, "backend-api-sprint")
+        plan = self.session.query(CareerPlan).filter_by(candidate_id=self.student.id).one()
+        plan.target_role_key = "data_analyst"
+        plan.target_role_label = "Junior Data Analyst"
+        self.session.commit()
+
+        dashboard = mission_dashboard(self.session, self.student)
+        self.assertEqual(dashboard["track"], "data_analyst")
+        self.assertEqual(dashboard["active_mission"]["id"], assignment["id"])
+        active_template = next(item for item in dashboard["mission_catalog"] if item["key"] == "backend-api-sprint")
+        self.assertFalse(active_template["claim_locked"])
+
     def test_claim_submission_and_proof_card_use_a_snapshotted_contract(self):
         dashboard = mission_dashboard(self.session, self.student)
         self.assertEqual(dashboard["track"], "backend_developer")

@@ -157,6 +157,15 @@ def mission_dashboard(db: Session, candidate: Candidate) -> dict[str, Any]:
         CareerMissionAssignment.status.in_(ACTIVE_MISSION_STATUSES),
     ).order_by(CareerMissionAssignment.due_at.asc(), CareerMissionAssignment.id.desc()).first()
     requirement = _review_requirement(db, candidate.id)
+    catalog = _catalog_payload(track, requirement)
+    if active and not any(item["key"] == active.mission_key for item in catalog):
+        template = mission_template(active.mission_key)
+        if template:
+            catalog.append({
+                **template,
+                "track_label": TRACK_LABELS.get(template["track"], template["track"]),
+                "claim_locked": False,
+            })
     completed_count = db.query(func.count(CareerMissionAssignment.id)).filter(
         CareerMissionAssignment.candidate_id == candidate.id,
         CareerMissionAssignment.status == "completed",
@@ -167,7 +176,7 @@ def mission_dashboard(db: Session, candidate: Candidate) -> dict[str, Any]:
         "plan_id": plan.id if plan else None,
         "plan_role": plan.target_role_label if plan else None,
         "active_mission": _assignment_payload(db, active) if active else None,
-        "mission_catalog": _catalog_payload(track, requirement),
+        "mission_catalog": catalog,
         "review_requirement": requirement,
         "proof_summary": {"completed_missions": int(completed_count)},
     }

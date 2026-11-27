@@ -53,7 +53,7 @@ MISSION_CATALOG: dict[str, dict[str, Any]] = {
         competency="API design, validation, and reliability", cadence="weekly", mission_type="api_build", mission_type_label="Build an API",
         summary="Turn one narrow product workflow into a deployed API with validation, tests, and a useful failure response.",
         instructions=[
-            "Choose one workflow: tasks, bookings, notes, applications, or habit tracking.",
+            "Choose one workflow. For example, build a campus lab-booking API that lets students reserve a slot and handles competing requests.",
             "Implement at least one create/read/update flow with clear request validation and useful errors.",
             "Add a health endpoint plus tests for a success path and an invalid input path.",
             "Deploy the API or a small client that demonstrates it, then record a concise walkthrough.",
