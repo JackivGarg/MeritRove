@@ -10,6 +10,12 @@ export function CareerCard({ submissions }: { submissions: readonly ProjectSubmi
         <h2 id="career-card-title">Career Card</h2>
         <p>A record of practical work completed during career preparation.</p>
       </header>
+      {submissions.length > 0 && (
+        <div className="task-actions print-action">
+          <button type="button" onClick={() => window.print()}>Print / save as PDF</button>
+          <p>Choose Save as PDF in your browser’s print dialog.</p>
+        </div>
+      )}
       {submissions.length === 0 ? (
         <p className="career-card-empty">Submit a project from <a href="#tasks">Practical tasks</a> to add your first entry.</p>
       ) : (
