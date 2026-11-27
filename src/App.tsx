@@ -4,6 +4,7 @@ import { GoalDraftForm } from "./GoalDraftForm";
 import { tasks, type TaskId } from "./data/tasks";
 import { matchTask } from "./features/tasks/matchTask";
 import { SubmissionForm } from "./features/submission/SubmissionForm";
+import { loadSubmissions } from "./features/submission/submissionStorage";
 import { TaskBrief } from "./features/tasks/TaskBrief";
 import { loadCareerGoal, loadStartedTask, saveStartedTask } from "./lib/storage";
 import "./styles.css";
@@ -14,9 +15,12 @@ export function App() {
   const [startedTaskId, setStartedTaskId] = useState(loadStartedTask);
   const [visibleTaskId, setVisibleTaskId] = useState<TaskId | null>(null);
   const [taskFeedback, setTaskFeedback] = useState("");
+  const [submissions, setSubmissions] = useState(loadSubmissions);
   const shownTaskId = visibleTaskId === startedTaskId && startedTaskId ? startedTaskId : taskId;
   const isStarted = shownTaskId === startedTaskId;
   const showSample = isSample && !isStarted;
+  const activeSubmission = submissions.find((submission) => submission.taskId === startedTaskId);
+  const shownSubmission = submissions.find((submission) => submission.taskId === shownTaskId);
 
   function startTask() {
     if (!saveStartedTask(shownTaskId)) {
@@ -55,7 +59,7 @@ export function App() {
             }} />
           </section>
           <section className="panel" id="tasks">
-            <h2>{showSample ? "Sample task" : isStarted ? "Task in progress" : "Recommended task"}</h2>
+            <h2>{showSample ? "Sample task" : shownSubmission ? "Completed task" : isStarted ? "Task in progress" : "Recommended task"}</h2>
             {showSample && <p><a href="#goal">Save a career goal</a> to get a recommendation.</p>}
             {startedTaskId && startedTaskId !== taskId && (
               <div className="task-actions">
@@ -77,7 +81,12 @@ export function App() {
             )}
             {taskFeedback && <p className="task-feedback" role="status">{taskFeedback}</p>}
           </section>
-          {startedTaskId && <SubmissionForm key={startedTaskId} taskId={startedTaskId} />}
+          {startedTaskId && (
+            <SubmissionForm key={startedTaskId} taskId={startedTaskId} completed={activeSubmission}
+              onComplete={(submission) => setSubmissions((previous) => [
+                submission, ...previous.filter((item) => item.taskId !== submission.taskId),
+              ])} />
+          )}
         </div>
       </main>
     </>

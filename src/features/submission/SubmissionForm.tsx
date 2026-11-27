@@ -1,20 +1,55 @@
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 
 import { tasks, type TaskId } from "../../data/tasks";
-import { contributionLimit, emptySubmissionDraft, projectUrlLimit } from "./submission";
-import { loadSubmissionDraft, saveSubmissionDraft } from "./submissionStorage";
-import { normalizeProjectUrl } from "./validateSubmission";
+import { contributionLimit, emptySubmissionDraft, projectUrlLimit, type ProjectSubmission } from "./submission";
+import { completeSubmission, loadSubmissionDraft, saveSubmissionDraft } from "./submissionStorage";
+import { normalizeContribution, normalizeProjectUrl } from "./validateSubmission";
 
-export function SubmissionForm({ taskId }: { taskId: TaskId }) {
+interface SubmissionFormProps {
+  taskId: TaskId;
+  completed: ProjectSubmission | undefined;
+  onComplete: (submission: ProjectSubmission) => void;
+}
+
+export function SubmissionForm({ taskId, completed, onComplete }: SubmissionFormProps) {
   const [draft, setDraft] = useState(() => loadSubmissionDraft(taskId) ?? emptySubmissionDraft());
   const [linkError, setLinkError] = useState(false);
+  const [contributionError, setContributionError] = useState(false);
   const [feedback, setFeedback] = useState("");
+
+  function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const validLink = Boolean(normalizeProjectUrl(draft.projectUrl));
+    const validContribution = Boolean(normalizeContribution(draft.contribution));
+    setLinkError(!validLink);
+    setContributionError(!validContribution);
+    if (!validLink || !validContribution) {
+      const field = event.currentTarget.querySelector<HTMLInputElement | HTMLTextAreaElement>(
+        !validLink ? "#project-url" : "#contribution",
+      );
+      field?.focus();
+      setFeedback("");
+      return;
+    }
+    const submission = completeSubmission(taskId, draft);
+    if (submission) onComplete(submission);
+    else setFeedback("This browser couldn’t save your submission. Your work is still in the form.");
+  }
+
+  if (completed) {
+    return (
+      <section className="panel" id="submission" aria-labelledby="submission-title">
+        <h2 id="submission-title">Project submitted</h2>
+        <p role="status">Your work for {tasks[taskId].title} is saved on this device.</p>
+      </section>
+    );
+  }
 
   return (
     <section className="panel" id="submission" aria-labelledby="submission-title">
       <h2 id="submission-title">Submit your project</h2>
       <p>{tasks[taskId].title}</p>
-      <form onSubmit={(event) => event.preventDefault()}>
+      <form onSubmit={submit} noValidate>
         <label htmlFor="project-url">Project link</label>
         <input id="project-url" type="url" required maxLength={projectUrlLimit}
           aria-invalid={linkError} aria-describedby={linkError ? "project-url-error" : undefined}
@@ -29,14 +64,18 @@ export function SubmissionForm({ taskId }: { taskId: TaskId }) {
         <div className="submission-field">
           <label htmlFor="contribution">What did you build?</label>
           <textarea id="contribution" value={draft.contribution} required
+            aria-invalid={contributionError} aria-describedby={contributionError ? "contribution-error" : undefined}
             maxLength={contributionLimit} rows={4}
             placeholder="Describe your contribution and one decision you made."
             onChange={(event) => {
               setDraft({ ...draft, contribution: event.target.value });
+              setContributionError(false);
               setFeedback("");
             }} />
+          {contributionError && <p className="goal-error" id="contribution-error" role="alert">Add a short note about your contribution.</p>}
         </div>
         <div className="task-actions">
+          <button type="submit">Submit project</button>
           <button type="button" onClick={() => setFeedback(saveSubmissionDraft(taskId, draft)
             ? "Draft saved on this device."
             : "This browser couldn’t save your draft.")}>Save draft</button>
