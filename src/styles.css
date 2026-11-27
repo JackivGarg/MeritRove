@@ -56,3 +56,5 @@ textarea { min-height: 6rem; resize: vertical; }
 .career-projects li + li { border-top: 1px solid #dce4da; }
 .career-projects h4 { margin: .75rem 0 .25rem; }
 .career-contribution { white-space: pre-wrap; overflow-wrap: anywhere; }
+.project-evidence { font-weight: 650; overflow-wrap: anywhere; }
+.project-host { color: #43584d; font-weight: 400; }

@@ -41,6 +41,7 @@ export function SubmissionForm({ taskId, completed, onComplete }: SubmissionForm
       <section className="panel" id="submission" aria-labelledby="submission-title">
         <h2 id="submission-title">Project submitted</h2>
         <p role="status">Your work for {tasks[taskId].title} is saved on this device.</p>
+        <a href="#career-card">View your Career Card</a>
       </section>
     );
   }

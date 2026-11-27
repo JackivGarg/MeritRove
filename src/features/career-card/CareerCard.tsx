@@ -24,6 +24,9 @@ export function CareerCard({ submissions }: { submissions: readonly ProjectSubmi
                 </time></p>
                 <h4>My contribution</h4>
                 <p className="career-contribution">{submission.contribution}</p>
+                <a className="project-evidence" href={submission.projectUrl} target="_blank" rel="noopener noreferrer">
+                  View project <span className="project-host">· {new URL(submission.projectUrl).hostname}</span>
+                </a>
               </li>
             );
           })}
