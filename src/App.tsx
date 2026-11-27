@@ -4,6 +4,7 @@ import { GoalDraftForm } from "./GoalDraftForm";
 import { tasks, type TaskId } from "./data/tasks";
 import "./styles.css";
 import { CareerCard } from "./features/career-card/CareerCard";
+import { HiringPanel } from "./features/hiring/HiringPanel";
 import { RoadmapPanel } from "./features/roadmap/RoadmapPanel";
 import { matchTask } from "./features/tasks/matchTask";
 import { SubmissionForm } from "./features/submission/SubmissionForm";
@@ -44,6 +45,7 @@ export function App() {
             <a href="#roadmap">Roadmap</a>
             <a href="#tasks">Practical tasks</a>
             <a href="#career-card">Career Card</a>
+            <a href="#hiring">Hiring</a>
           </nav>
         </div>
       </header>
@@ -96,6 +98,7 @@ export function App() {
               ])} />
           )}
           <CareerCard submissions={submissions} />
+          <HiringPanel goal={savedRoleId} submissions={submissions} />
         </div>
       </main>
     </>

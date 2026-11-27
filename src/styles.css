@@ -72,6 +72,11 @@ form .check-label { display: flex; margin-bottom: .4rem; }
 .weekly-steps li { padding: .9rem 1rem; }
 .weekly-steps li + li { border-top: 1px solid #deded7; }
 .weekly-steps h4 { margin: 0 0 .3rem; }
+.hiring-list { list-style: none; margin: .9rem 0 0; padding: 0; }
+.hiring-list > li { padding-block: 1rem; border-top: 1px solid #deded7; }
+.hiring-list > li:last-child { padding-bottom: 0; }
+.application-preview { margin-top: .85rem; padding: 1rem; border: 1px solid #deded7; border-radius: 8px; background: #f7f7f4; }
+.application-preview h4 { margin: 0 0 .3rem; }
 .submission-buttons { display: flex; flex-wrap: wrap; gap: .6rem; }
 @media (max-width: 36rem) {
   .header-inner { align-items: flex-start; flex-direction: column; gap: .45rem; }
