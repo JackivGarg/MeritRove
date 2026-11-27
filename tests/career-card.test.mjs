@@ -10,6 +10,7 @@ let CareerCard;
 before(async () => {
   server = await createServer({
     configFile: false,
+    optimizeDeps: { noDiscovery: true },
     server: { middlewareMode: true, hmr: false, watch: null },
     appType: "custom",
   });

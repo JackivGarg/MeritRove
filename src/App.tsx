@@ -53,7 +53,15 @@ export function App() {
           {page === "community" && <><div className="page-heading"><h1>Community</h1></div><CommunityPanel /></>}
           {page === "readiness" && <><div className="page-heading"><h1>Readiness</h1></div><ReadinessPanel goal={savedRoleId} completedProjects={submissions.length} /></>}
           {page === "career" && <>
-          <div className="page-heading"><h1>Career</h1><p>Plan your next steps and show what you’ve built.</p></div>
+          <div className="page-heading">
+            <h1>Career</h1>
+            <p>Plan your next steps and show what you’ve built.</p>
+            <div className="career-shortcuts" aria-label="Career tools">
+              <a href="#goal">Career goal</a>
+              <a href="#roadmap">Weekly roadmap</a>
+              <a href="#career-card">Career Card</a>
+            </div>
+          </div>
           <section className="panel" id="goal">
             <h2>Your career goal</h2>
             <p>Think of a tech role you’d like to explore.</p>

@@ -49,7 +49,7 @@ button:hover, .button:hover { background: #242b26; }
 .secondary-button { background: white; color: var(--ink); border-color: var(--line); }
 .secondary-button:hover { background: #eeeeea; }
 form [role="status"] { margin-top: .65rem; }
-.role-preview { margin-top: .8rem; padding: .85rem 1rem; border-left: 3px solid #007e62; background: #f0f7f2; }
+.role-preview { margin-top: .8rem; padding: .85rem 1rem; border: 1px solid var(--line); border-radius: 8px; background: #f0f7f2; }
 .role-preview p { margin-bottom: .3rem; }
 .panel .goal-error { margin-top: .65rem; color: #9c2626; }
 .panel .saved-goal { margin-top: .65rem; color: #00654f; }
@@ -91,6 +91,7 @@ form .check-label { display: flex; margin-bottom: .4rem; }
 .application-preview h4 { margin: 0 0 .3rem; }
 .submission-buttons { display: flex; flex-wrap: wrap; gap: .6rem; }
 .home-next { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+.career-shortcuts { display: flex; flex-wrap: wrap; gap: .6rem 1.15rem; margin-top: .8rem; font-weight: 750; }
 .readiness-stats { display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; padding-block: 1rem; border-block: 1px solid var(--line); }
 .readiness-stats dt { display: flex; align-items: center; gap: .45rem; color: var(--muted); }
 .readiness-stats svg { color: var(--accent-ink); }
