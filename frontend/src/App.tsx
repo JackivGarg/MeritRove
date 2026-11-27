@@ -37,6 +37,11 @@ export function App() {
   const [routeHash, setRouteHash] = useState(() => window.location.hash);
   const [authMode, setAuthMode] = useState<"login" | "signup" | null>(null);
   const [careerCardOpen, setCareerCardOpen] = useState(false);
+  const [careerCardWorkId, setCareerCardWorkId] = useState<number | null>(null);
+  function openSubmittedWork(id: number) {
+    setCareerCardWorkId(id);
+    setCareerCardOpen(true);
+  }
   const [careerCardVersion, setCareerCardVersion] = useState(0);
   const [activeInterview, setActiveInterview] = useState<ActiveInterview | null>(() => {
     const stored = sessionStorage.getItem("interviewer.activeInterview");
@@ -119,13 +124,13 @@ export function App() {
       case "readiness":
         return <ReadinessPage />;
       case "missions":
-        return <CareerMissionPage />;
+        return <CareerMissionPage key={routeHash} onAddToCard={openSubmittedWork} />;
       case "hackathons":
         return <HackathonsPage />;
       case "events":
         return <EventsPage />;
       case "career":
-        return <CareerPage key={routeHash} onOpenCareerCard={() => setCareerCardOpen(true)} />;
+        return <CareerPage key={routeHash} onAddToCard={openSubmittedWork} onOpenCareerCard={() => setCareerCardOpen(true)} />;
       case "career-direction":
         return <CareerDirectionPage />;
       case "resume":
@@ -158,7 +163,7 @@ export function App() {
     <AppShell route={route} onAuthOpen={setAuthMode} onOpenCareerCard={() => setCareerCardOpen(true)}>
       {renderRoute()}
       {authMode && <AuthDialog mode={authMode} onClose={() => setAuthMode(null)} />}
-      {auth.isAuthenticated && auth.role === "candidate" && <CareerProofOverlay open={careerCardOpen} onClose={() => { setCareerCardOpen(false); setCareerCardVersion((version) => version + 1); }} />}
+      {auth.isAuthenticated && auth.role === "candidate" && <CareerProofOverlay open={careerCardOpen} workId={careerCardWorkId} onClose={() => { setCareerCardWorkId(null); setCareerCardOpen(false); setCareerCardVersion((version) => version + 1); }} />}
     </AppShell>
   );
 }

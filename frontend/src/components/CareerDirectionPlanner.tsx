@@ -27,6 +27,22 @@ function supportedRoleChoice(value: string) {
   return value;
 }
 
+const milestoneTasks: Record<string, string> = {
+  "api-foundation": "backend-api-sprint",
+  "data-model": "backend-workflow-clone",
+  "reliability": "backend-reliability-sprint",
+  "data-question": "data-decision-brief",
+  "sql-analysis": "data-decision-brief",
+  "insight-story": "data-dashboard-clone",
+  "problem-baseline": "ml-evaluation-demo",
+  "reproducible-model": "ml-evaluation-demo",
+  "deploy-model": "ml-inference-api",
+};
+
+function openMilestoneTask(milestone: CareerDirectionPlan["milestones"][number]) {
+  navigate("missions", { task: milestoneTasks[milestone.key] });
+}
+
 const evidenceTypes: Array<{ value: CareerEvidenceType; label: string }> = [
   { value: "project", label: "Project" },
   { value: "course", label: "Course" },
@@ -72,6 +88,7 @@ export function CareerDirectionPlanner({ profile }: PlannerProps) {
   const [error, setError] = useState("");
   const [editing, setEditing] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [savingProgress, setSavingProgress] = useState(false);
   const [mode, setMode] = useState<CareerGoalMode>("role_first");
   const [targetRole, setTargetRole] = useState("");
   const [targetDate, setTargetDate] = useState(asDateInput());
@@ -126,7 +143,8 @@ export function CareerDirectionPlanner({ profile }: PlannerProps) {
     const saved = (plan as CareerDirectionPlan & { input?: CareerPlanInput }).input;
     setMode(roleLabel ? "role_first" : saved?.goal_mode || plan.goal.mode);
     setTargetRole(supportedRoleChoice(roleLabel || saved?.target_role || plan.goal.selected_role_label));
-    setTargetDate(saved?.target_date || plan.goal.target_date);
+    const previousTarget = saved?.target_date || plan.goal.target_date;
+    setTargetDate(previousTarget >= new Date().toISOString().slice(0, 10) ? previousTarget : asDateInput());
     setLocation(saved?.location || (plan.goal.location === "Location not selected" ? "" : plan.goal.location));
     setWorkPreference(saved?.work_preference || plan.goal.work_preference as CareerPlanInput["work_preference"]);
     setEmploymentType(saved?.employment_type || plan.goal.employment_type as CareerPlanInput["employment_type"] || "either");
@@ -180,13 +198,16 @@ export function CareerDirectionPlanner({ profile }: PlannerProps) {
   }
 
   async function updateProgress(status: CareerMilestoneStatus) {
-    if (!token || !plan || !selectedMilestone) return;
+    if (!token || !plan || !selectedMilestone || savingProgress) return;
+    setSavingProgress(true);
     setError("");
     try {
       const response = await api.updateCareerMilestone(token, plan.id, selectedMilestone.id, status);
       setPlan(response.plan);
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : "Could not save milestone progress.");
+    } finally {
+      setSavingProgress(false);
     }
   }
 
@@ -197,10 +218,17 @@ export function CareerDirectionPlanner({ profile }: PlannerProps) {
   if (!plan || editing) {
     return <section className="career-planner-intake panel" id="career-direction-form">
       <div className="planner-intake-header">
-        <div><p className="eyebrow">Career direction</p><h2>What do you want to make possible?</h2><p>Start with a role, the income you need, or an honest exploration. Your plan uses the evidence you provide and shows what still needs proof.</p></div>
+        <div><p className="eyebrow">Career direction</p><h2>Plan what to build next</h2><p>Choose a role, tell us what you can already do, and set your weekly time budget.</p></div>
         <Compass size={34} />
       </div>
       <form onSubmit={submitPlan} className="planner-form">
+        <div className="planner-form-grid">
+          <label>Target role<select value={targetRole} onChange={(event) => setTargetRole(event.target.value)} required>{targetRole && !selectedRoleIsSupported && <option value={targetRole}>{targetRole} — choose a supported role</option>}{roles.map((role) => <option key={role.value} value={role.value}>{role.label}</option>)}</select></label>
+          <label>Hours available per week<input type="number" min="1" max="60" value={weeklyHours} onChange={(event) => setWeeklyHours(Number(event.target.value) || 1)} required /></label>
+          <label className="planner-wide">What can you already do?<small>List skills or tools separated by commas.</small><input value={interests} onChange={(event) => setInterests(event.target.value)} placeholder="e.g. Python, SQL, basic API testing" maxLength={400} /></label>
+        </div>
+        <details open={mode !== "role_first" || undefined}>
+          <summary>More planning options</summary>
         <div className="planner-mode-picker" role="group" aria-label="Choose the way to start your career plan">
           {(["role_first", "income_first", "explore"] as CareerGoalMode[]).map((item) => <button type="button" key={item} className={mode === item ? "selected" : ""} onClick={() => setMode(item)}>
             {item === "role_first" ? <Target size={18} /> : item === "income_first" ? <TrendingUp size={18} /> : <Route size={18} />}
@@ -209,16 +237,13 @@ export function CareerDirectionPlanner({ profile }: PlannerProps) {
           </button>)}
         </div>
         <div className="planner-form-grid">
-          <label>Target role<select value={targetRole} onChange={(event) => setTargetRole(event.target.value)} required>{targetRole && !selectedRoleIsSupported && <option value={targetRole}>{targetRole} — not supported yet</option>}{roles.map((role) => <option key={role.value || "explore"} value={role.value}>{role.label}</option>)}</select><small>Roadmaps cover these three roles. Guided weekly learning and practical tasks currently cover Junior Backend Developer only.</small>{targetRole && !selectedRoleIsSupported && <small role="alert">This role from your profile does not have a roadmap rubric yet. Choose a supported role to continue.</small>}</label>
           <label>Target date<input type="date" min={new Date().toISOString().slice(0, 10)} value={targetDate} onChange={(event) => setTargetDate(event.target.value)} required /></label>
           <label>Location or city<input value={location} onChange={(event) => setLocation(event.target.value)} placeholder="e.g. Bengaluru, remote, open to relocate" maxLength={140} /></label>
           <label>Work preference<select value={workPreference} onChange={(event) => setWorkPreference(event.target.value as CareerPlanInput["work_preference"])}><option value="any">Any arrangement</option><option value="remote">Remote</option><option value="hybrid">Hybrid</option><option value="on_site">On site</option></select></label>
           <label>Opportunity type<select value={employmentType} onChange={(event) => setEmploymentType(event.target.value as CareerPlanInput["employment_type"])}><option value="either">Internship or full-time</option><option value="internship">Internship</option><option value="full_time">Full-time</option></select></label>
           <label>Hiring route<select value={hiringChannel} onChange={(event) => setHiringChannel(event.target.value as CareerPlanInput["hiring_channel"])}><option value="unsure">Help me decide later</option><option value="campus">Campus drive</option><option value="national_programme">National fresher programme</option><option value="off_campus">Direct off-campus application</option></select></label>
-          <label>Focused hours each week<input type="number" min="1" max="60" value={weeklyHours} onChange={(event) => setWeeklyHours(Math.max(1, Number(event.target.value) || 1))} /></label>
           <label>Desired salary or stipend <small>Optional</small><input inputMode="decimal" value={salary} onChange={(event) => setSalary(event.target.value)} placeholder="e.g. 40000 or 600000" /></label>
           {salary.trim() && <><label>Salary period<select value={salaryFrequency} onChange={(event) => setSalaryFrequency(event.target.value as "monthly" | "annual")}><option value="monthly">Monthly</option><option value="annual">Annual</option></select></label><label>Salary basis<select value={salaryBasis} onChange={(event) => setSalaryBasis(event.target.value as "ctc" | "gross" | "take_home" | "stipend")}><option value="ctc">Total CTC</option><option value="gross">Gross pay</option><option value="take_home">Take-home pay</option><option value="stipend">Internship stipend</option></select></label></>}
-          <label className="planner-wide">Interests or strengths <small>Optional, comma-separated</small><input value={interests} onChange={(event) => setInterests(event.target.value)} placeholder="e.g. Python, problem solving, product thinking" /></label>
           <label className="planner-wide">Constraints or context <small>Optional</small><textarea value={constraints} onChange={(event) => setConstraints(event.target.value)} placeholder="Exam period, budget, device limits, need for a paid internship, relocation limits…" rows={3} maxLength={1200} /></label>
         </div>
         <div className="planner-evidence-form">
@@ -232,8 +257,9 @@ export function CareerDirectionPlanner({ profile }: PlannerProps) {
           </div>)}
           <button type="button" className="ghost-button planner-add-evidence" onClick={addEvidence}><FileText size={16} />Add evidence</button>
         </div>
-        {error && <p className="form-error">{error}</p>}
-        <div className="planner-form-actions"><span>We distinguish demonstrated, indicated, self-reported and not-assessed evidence. Salary and vacancy claims remain unavailable until reviewed data is connected.</span><button className="dark-button" disabled={submitting || !selectedRoleIsSupported}>{submitting ? "Building your roadmap…" : "Build my roadmap"}<ArrowRight size={17} /></button></div>
+        </details>
+        {error && <p role="alert" className="form-error">{error}</p>}
+        <div className="planner-form-actions"><span>Your check-ins are saved to your roadmap.</span><button className="dark-button" disabled={submitting || !selectedRoleIsSupported}>{submitting ? "Building your roadmap…" : "Build my roadmap"}<ArrowRight size={17} /></button></div>
       </form>
     </section>;
   }
@@ -247,6 +273,32 @@ export function CareerDirectionPlanner({ profile }: PlannerProps) {
       <button className="ghost-button planner-rework" onClick={() => startEditing()}><RefreshCw size={16} />Change role or assumptions</button>
     </div>
 
+    {!plan.next_action && <p className="panel planner-next-action">You’ve checked off every milestone in this roadmap.</p>}
+    {plan.next_action && next && <section className="planner-next-action panel">
+      <div><p className="eyebrow">Week {next.planned_week} · Next milestone</p><h3>{next.title}</h3><p>{next.completion_condition}</p></div>
+      {milestoneTasks[next.key] ? <button className="dark-button" onClick={() => openMilestoneTask(next)}>Open related task <ArrowRight size={16} /></button>
+        : <button className="ghost-button" onClick={() => { setActiveMilestone(next.id); document.getElementById("weekly-check-in")?.scrollIntoView({ block: "start" }); }}>Open check-in <ArrowRight size={16} /></button>}
+    </section>}
+
+    <section className="planner-roadmap panel" id="weekly-check-in">
+      <div className="planner-section-heading"><div><p className="eyebrow">Weekly check-in</p><h3>Your next four weeks</h3></div></div>
+      <ol className="campus-week-list">
+        {Array.from({ length: 4 }, (_, index) => (next?.planned_week || 1) + index).map((week) => {
+          const milestones = plan.milestones.filter((item) => item.planned_week === week);
+          return <li key={week}><strong>Week {week}</strong>{milestones.length ? milestones.map((item) => (
+            <div key={item.id}>
+              <span>{item.title} <small>· {item.status.replaceAll("_", " ")}</small></span>
+              <button className="link-button" onClick={() => { setActiveMilestone(item.id); document.getElementById("milestone-detail")?.scrollIntoView({ block: "center" }); }}>Open milestone</button>
+            </div>
+          )) : <p className="muted">Time to continue existing work.</p>}</li>;
+        })}
+      </ol>
+      {active && <div id="milestone-detail" className="planner-milestone-detail"><div><h4>{active.title}</h4><p>{active.description}</p><p className="planner-completion"><Check size={15} />{active.completion_condition}</p></div><div className="planner-detail-actions"><span>{active.effort_hours} estimated hours</span>{milestoneTasks[active.key] && <button className="ghost-button" onClick={() => openMilestoneTask(active)}>Open related task</button>}{active.status !== "completed" && <button className="dark-button" disabled={savingProgress} onClick={() => void updateProgress("completed")}>Mark finished (self-reported)</button>}{active.status === "not_started" && <button className="ghost-button" disabled={savingProgress} onClick={() => void updateProgress("in_progress")}>Start working</button>}</div></div>}
+      {error && <p className="form-error" role="alert">{error}</p>}
+    </section>
+
+    <details className="campus-planner-details">
+      <summary>Full roadmap and planning details</summary>
     {token && <WeeklyLearningPanel token={token} careerPlanId={plan.id} roleKey={plan.goal.selected_role_key} roleLabel={plan.goal.selected_role_label} />}
 
     <section className="panel planner-pathways">
@@ -272,7 +324,7 @@ export function CareerDirectionPlanner({ profile }: PlannerProps) {
         <svg className="planner-timeline-line" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><line x1="4" y1="4" x2="96" y2="4" /></svg>
         <ol>{plan.milestones.map((milestone) => <li key={milestone.id} className={`${milestone.status} ${active?.id === milestone.id ? "active" : ""}`}><button onClick={() => setActiveMilestone(milestone.id)} aria-pressed={active?.id === milestone.id}><span className="planner-node">{milestone.status === "completed" ? <Check size={15} /> : <CircleDot size={15} />}</span><small>{milestone.phase}</small><strong>{milestone.title}</strong><em>Week {milestone.planned_week}</em></button></li>)}</ol>
       </div>
-      {active && <div className="planner-milestone-detail"><div><p className="eyebrow">{active.phase} · Week {active.planned_week}</p><h4>{active.title}</h4><p>{active.description}</p><p className="planner-completion"><Check size={15} />Done when: {active.completion_condition}</p></div><div className="planner-detail-actions"><span>{active.effort_hours} estimated hours</span>{active.status !== "completed" && <button className="dark-button" onClick={() => updateProgress("completed")}>Mark finished (self-reported)</button>}{active.status === "not_started" && <button className="ghost-button" onClick={() => updateProgress("in_progress")}>Start working</button>}</div></div>}
+      {active && <div className="planner-milestone-detail"><div><p className="eyebrow">{active.phase} · Week {active.planned_week}</p><h4>{active.title}</h4><p>{active.description}</p><p className="planner-completion"><Check size={15} />Done when: {active.completion_condition}</p></div><div className="planner-detail-actions"><span>{active.effort_hours} estimated hours</span>{active.status !== "completed" && <button className="dark-button" disabled={savingProgress} onClick={() => updateProgress("completed")}>Mark finished (self-reported)</button>}{active.status === "not_started" && <button className="ghost-button" disabled={savingProgress} onClick={() => updateProgress("in_progress")}>Start working</button>}</div></div>}
     </section>
 
     <div className="planner-insight-grid">
@@ -281,6 +333,6 @@ export function CareerDirectionPlanner({ profile }: PlannerProps) {
     </div>
 
     {plan.alternatives.length > 0 && <section className="planner-alternatives panel"><div><p className="eyebrow">Alternative supported paths</p><h3>Keep options visible without losing focus.</h3></div><div>{plan.alternatives.map((alternative) => <article key={alternative.role_key}><strong>{alternative.label}</strong><p>{alternative.reason}</p><button className="link-button" onClick={() => startEditing(alternative.label)}>Try this path <ArrowRight size={14} /></button></article>)}</div></section>}
-    {error && <p className="form-error">{error}</p>}
+    </details>
   </section>;
 }

@@ -117,7 +117,7 @@ function refreshSessionRequest<T>(key: string, requestFn: () => Promise<T>): Pro
   const request = requestFn().then((value) => {
     // An account transition may happen while this request is in flight.
     // Never let the old identity repopulate the new identity's cache.
-    if (generation === sessionCacheGeneration) sessionCacheSet(key, value);
+    if (generation === sessionCacheGeneration && inFlightSessionRequests.get(key) === request) sessionCacheSet(key, value);
     return value;
   }).finally(() => {
     // Do not let an older completion remove a newer request for this key.
@@ -726,7 +726,7 @@ export const api = {
       method: "POST",
       body: JSON.stringify(input)
     }, token).then((result) => {
-      invalidateSharedSessionCache("candidate:career-plan");
+      invalidateSharedSessionCache("candidate:career-plan", "candidate:career-missions");
       return result;
     });
   },
@@ -736,7 +736,7 @@ export const api = {
       method: "POST",
       body: JSON.stringify({ status, note })
     }, token).then((result) => {
-      invalidateSharedSessionCache("candidate:career-plan");
+      invalidateSharedSessionCache("candidate:career-plan", "candidate:career-proof");
       return result;
     });
   },

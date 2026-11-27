@@ -76,13 +76,13 @@ function circleFilterKey(filters: { scope: CircleScope; visibility: CircleVisibi
   return `${filters.scope}:${filters.visibility}:${filters.query.trim().toLowerCase()}`;
 }
 
-export function CommunityCircles({ initialCircleId = null }: { initialCircleId?: number | null }) {
+export function CommunityCircles({ initialCircleId = null, initialQuery = "" }: { initialCircleId?: number | null; initialQuery?: string }) {
   const { token } = useAuth();
   const memory = memoryForCircles(token);
   const [scope, setScope] = useState<CircleScope>("all");
   const [visibility, setVisibility] = useState<CircleVisibilityFilter>("all");
-  const [searchDraft, setSearchDraft] = useState("");
-  const [search, setSearch] = useState("");
+  const [searchDraft, setSearchDraft] = useState(initialQuery);
+  const [search, setSearch] = useState(initialQuery);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [selectedId, setSelectedId] = useState<number | null>(initialCircleId);
   const [createOpen, setCreateOpen] = useState(false);

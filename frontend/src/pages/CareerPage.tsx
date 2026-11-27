@@ -11,7 +11,7 @@ import { CareerMissionHub } from "../features/missions/CareerMissionHub";
 import type { CareerDirectionPlan } from "../types";
 import "./CareerHiringHeader.css";
 
-export function CareerPage({ onOpenCareerCard }: { onOpenCareerCard: () => void }) {
+export function CareerPage({ onOpenCareerCard, onAddToCard }: { onOpenCareerCard: () => void; onAddToCard: (id: number) => void }) {
   const { token } = useAuth();
   const activeView = hashParams().get("view");
   const [roadmap, setRoadmap] = useState<CareerDirectionPlan | null>(null);
@@ -42,7 +42,7 @@ export function CareerPage({ onOpenCareerCard }: { onOpenCareerCard: () => void 
     return <PanelErrorBoundary title="GitHub Review could not display one saved portfolio field. Return to Career, then open it again after refreshing the page."><GitHubReviewDashboard onBack={() => navigate("career")} /></PanelErrorBoundary>;
   }
   if (activeView === "missions") {
-    return <CareerMissionHub onBack={() => navigate("career")} />;
+    return <CareerMissionHub onBack={() => navigate("career")} onAddToCard={onAddToCard} />;
   }
 
   return (

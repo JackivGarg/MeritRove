@@ -24,6 +24,8 @@ type TaskTab = "tasks" | "gallery";
 
 interface CareerMissionHubProps {
   onBack: () => void;
+  initialTask?: string | null;
+  onAddToCard?: (id: number) => void;
 }
 
 const REVIEW_SIGNALS: Array<{ value: CareerMissionReviewSignal; label: string }> = [
@@ -33,7 +35,7 @@ const REVIEW_SIGNALS: Array<{ value: CareerMissionReviewSignal; label: string }>
   { value: "needs_attention", label: "Needs clearer evidence" }
 ];
 
-export function CareerMissionHub({ onBack }: CareerMissionHubProps) {
+export function CareerMissionHub({ onBack, initialTask, onAddToCard }: CareerMissionHubProps) {
   const { token } = useAuth();
   const [tab, setTab] = useState<TaskTab>("tasks");
   const [dashboard, setDashboard] = useState<Awaited<ReturnType<typeof api.careerMissionDashboard>> | null>(null);
@@ -113,6 +115,8 @@ export function CareerMissionHub({ onBack }: CareerMissionHubProps) {
 
     {error && <p className="form-error career-mission-error">{error}</p>}
     {tab === "tasks" && <MissionLibrary
+      initialTask={initialTask}
+      onAddToCard={onAddToCard}
       dashboard={dashboard}
       activeMission={activeMission}
       actionKey={actionKey}

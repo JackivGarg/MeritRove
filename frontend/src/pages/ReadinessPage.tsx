@@ -48,6 +48,10 @@ export function ReadinessPage() {
       {!error && !readiness && <LoadingBlock label="Checking placement evidence..." />}
       {readiness && <>
         <ReadinessSnapshot readiness={readiness} />
+        {readiness.recommendation.dimension === "portfolio" && <section className="home-next-task panel">
+          <div><p className="eyebrow">Put your skills to work</p><h2>{readiness.recommendation.title}</h2><p>{readiness.recommendation.reason}</p></div>
+          <button className="dark-button" onClick={() => navigate("missions")}>Find a practical task</button>
+        </section>}
         <section className="readiness-evidence-section" aria-labelledby="readiness-evidence-title">
           <div className="readiness-section-heading"><div><p className="eyebrow">Behind your score</p><h2 id="readiness-evidence-title">Your evidence</h2></div><p>Completed work and verified profiles</p></div>
         <section className="evidence-grid" aria-label="Readiness evidence counts">

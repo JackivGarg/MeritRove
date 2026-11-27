@@ -9,9 +9,9 @@ import { DEFAULT_RESUME_LAYOUT, moveResumeItem, normalizeResumeLayout, placeReco
 import "./CareerProofOverlay.css";
 import "./ProofResume.css";
 
-interface CareerProofOverlayProps { open: boolean; onClose: () => void; }
+interface CareerProofOverlayProps { open: boolean; workId?: number | null; onClose: () => void; }
 
-export function CareerProofOverlay({ open, onClose }: CareerProofOverlayProps) {
+export function CareerProofOverlay({ open, workId, onClose }: CareerProofOverlayProps) {
   const { token, username } = useAuth();
   const [proof, setProof] = useState<CareerProofCard | null>(null);
   const [connected, setConnected] = useState<ConnectedProofSources>({});
@@ -44,7 +44,21 @@ export function CareerProofOverlay({ open, onClose }: CareerProofOverlayProps) {
       setLayout(value); setSavedLayout(value);
       setNotice("Saved arrangement could not be read. Your recorded achievements are still available.");
     }
-    void api.careerProofCard(token, (fresh) => { if (!cancelled) setProof(fresh); }).then((value) => { if (!cancelled) setProof(value); }).catch((reason) => {
+    void api.careerProofCard(token, (fresh) => { if (!cancelled) setProof(fresh); }).then((value) => {
+      if (cancelled) return;
+      setProof(value);
+      if (workId != null && value.proofs.some((item) => item.assignment_id === workId)) {
+        const id = `work:${workId}`;
+        setLayout((current) => ({
+          ...current,
+          hidden: current.hidden.filter((entryId) => entryId !== id),
+          entryOrder: [id, ...current.entryOrder.filter((entryId) => entryId !== id)],
+          placements: { ...current.placements, [id]: "work" },
+        }));
+        setEditing(true);
+        setNotice("Your submitted work is in the draft. Save your card to keep it there.");
+      }
+    }).catch((reason) => {
       if (!cancelled) setError(reason instanceof Error ? reason.message : "Could not load your Career Card.");
     }).finally(() => { if (!cancelled) setLoading(false); });
     // Read existing snapshots in parallel. Never trigger external profile refreshes on card opening.
@@ -59,7 +73,7 @@ export function CareerProofOverlay({ open, onClose }: CareerProofOverlayProps) {
       setSourceLoading(false);
     });
     return () => { cancelled = true; };
-  }, [layoutKey, open, token, username]);
+  }, [layoutKey, open, token, username, workId]);
 
   useEffect(() => {
     if (!open) return;

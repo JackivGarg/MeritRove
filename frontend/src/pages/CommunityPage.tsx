@@ -56,6 +56,7 @@ const DISCUSSION_STARTERS: Record<string, Array<{ title: string; body: string; t
     { title: "Resource recommendation for placement preparation", body: "Please share resources that were genuinely useful and explain which stage of preparation they helped with.", tags: "placements, resources" },
   ],
   "bennett-careers": [
+    { title: "How should a lab-booking API handle competing requests?", body: "I am building a campus lab-booking API. How would you test what happens when two students request the same slot at the same time?", tags: "campus, api, project" },
     { title: "Campus opportunity or useful career update", body: "Share the key details, source, deadline if applicable, and who this might help. Please avoid personal contact details.", tags: "campus, opportunity" },
     { title: "Looking for peer accountability", body: "I am looking for a small, constructive group to stay consistent with placement preparation this week.", tags: "campus, accountability" },
   ],
@@ -478,7 +479,7 @@ export function CommunityPage() {
           {!catalogLoading && communities.map((community) => <button key={community.id} className={view === "community" && selectedSlug === community.slug ? "active" : ""} onClick={() => selectCommunity(community.slug)}><i style={{ background: community.accent_color }} /><span><strong>{community.name}</strong><small>{community.category} · {community.member_count} members</small></span>{community.joined && <em>Joined</em>}</button>)}
         </aside>
         <div className="community-feed" aria-busy={currentLoading}>
-          {view === "circles" && <CommunityCircles initialCircleId={Number(params.get("circle")) || null} />}
+          {view === "circles" && <CommunityCircles initialQuery={params.get("query") || ""} initialCircleId={Number(params.get("circle")) || null} />}
           {view !== "circles" && <>
           {view === "community" && !detail && <LoadingBlock label={detailLoading ? "Opening community..." : "Choose a community to begin."} />}
           {view === "feed" && <CommunityHeader eyebrow="Your working network" title="For you" description={joinedCount ? `Fresh discussions from ${joinedCount} joined ${joinedCount === 1 ? "community" : "communities"}, plus a few relevant public conversations.` : "Follow communities or complete your profile to make this feed more useful."} refreshing={feedLoading} />}

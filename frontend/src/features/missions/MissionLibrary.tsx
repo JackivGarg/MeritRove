@@ -31,6 +31,8 @@ type TaskCadence = "weekly" | "biweekly";
 type TaskView = "catalog" | "detail" | "submit";
 
 interface MissionLibraryProps {
+  initialTask?: string | null;
+  onAddToCard?: (id: number) => void;
   dashboard: CareerMissionDashboard | null;
   activeMission: CareerMissionAssignment | null;
   actionKey: string;
@@ -80,10 +82,12 @@ function typeIcon(type: string) {
   return <BadgeCheck size={18} />;
 }
 
-export function MissionLibrary({ dashboard, activeMission, actionKey, onClaim, onSubmitted, onOpenGallery }: MissionLibraryProps) {
-  const [cadence, setCadence] = useState<TaskCadence>("weekly");
-  const [view, setView] = useState<TaskView>("catalog");
-  const [selectedTaskKey, setSelectedTaskKey] = useState("");
+export function MissionLibrary({ initialTask, onAddToCard, dashboard, activeMission, actionKey, onClaim, onSubmitted, onOpenGallery }: MissionLibraryProps) {
+  const startingTask = dashboard?.mission_catalog.find((task) => task.key === initialTask);
+  const [cadence, setCadence] = useState<TaskCadence>(() => startingTask ? cadenceFor(startingTask) : "weekly");
+  const [view, setView] = useState<TaskView>(startingTask ? "detail" : "catalog");
+  const [selectedTaskKey, setSelectedTaskKey] = useState(startingTask?.key || "");
+  const [receipt, setReceipt] = useState<CareerMissionAssignment | null>(null);
 
   const tasks = useMemo(
     () => (dashboard?.mission_catalog || []).filter((task) => cadenceFor(task) === cadence),
@@ -94,12 +98,13 @@ export function MissionLibrary({ dashboard, activeMission, actionKey, onClaim, o
     [dashboard?.mission_catalog, selectedTaskKey]
   );
   const selectedActiveTask = activeMission?.mission_key === selectedTaskKey ? activeMission : null;
+  const submissionTask = receipt?.mission_key === selectedTaskKey ? receipt : selectedActiveTask;
   const weeklyCount = (dashboard?.mission_catalog || []).filter((task) => cadenceFor(task) === "weekly").length;
   const biweeklyCount = (dashboard?.mission_catalog || []).filter((task) => cadenceFor(task) === "biweekly").length;
 
   useEffect(() => {
-    if (view === "submit" && !selectedActiveTask) setView("catalog");
-  }, [selectedActiveTask, view]);
+    if (view === "submit" && !submissionTask) setView("catalog");
+  }, [submissionTask, view]);
 
   if (!dashboard) return null;
 
@@ -121,17 +126,20 @@ export function MissionLibrary({ dashboard, activeMission, actionKey, onClaim, o
     return <TaskDetail
       task={selectedTask}
       activeTask={selectedActiveTask}
-      hasAnotherActiveTask={Boolean(activeMission && !selectedActiveTask)}
+      otherActiveTask={selectedActiveTask ? null : activeMission}
       actionKey={actionKey}
       reviewRemaining={dashboard.review_requirement.remaining}
       onBack={() => setView("catalog")}
       onJoin={joinTask}
-      onOpenSubmission={() => setView("submit")}
+      onOpenSubmission={() => { setReceipt(null); setView("submit"); }}
     />;
   }
 
-  if (view === "submit" && selectedActiveTask) {
-    return <TaskSubmissionPage task={selectedActiveTask} onBack={() => setView("detail")} onSubmitted={onSubmitted} />;
+  if (view === "submit" && submissionTask) {
+    return <TaskSubmissionPage task={submissionTask} onBack={() => setView("detail")} onAddToCard={onAddToCard} onSubmitted={async (assignment) => {
+      setReceipt(assignment);
+      await onSubmitted();
+    }} />;
   }
 
   return <section className="task-library" aria-label="Task library">
@@ -167,7 +175,7 @@ export function MissionLibrary({ dashboard, activeMission, actionKey, onClaim, o
 function TaskDetail({
   task,
   activeTask,
-  hasAnotherActiveTask,
+  otherActiveTask,
   actionKey,
   reviewRemaining,
   onBack,
@@ -176,7 +184,7 @@ function TaskDetail({
 }: {
   task: CareerMissionCatalogItem;
   activeTask: CareerMissionAssignment | null;
-  hasAnotherActiveTask: boolean;
+  otherActiveTask: CareerMissionAssignment | null;
   actionKey: string;
   reviewRemaining: number;
   onBack: () => void;
@@ -186,7 +194,7 @@ function TaskDetail({
   const contract = activeTask?.contract || task.contract;
   const instructions = activeTask?.instructions.steps || task.instructions;
   const locked = task.claim_locked;
-  const canJoin = !activeTask && !hasAnotherActiveTask && !locked && !actionKey;
+  const canJoin = !activeTask && !otherActiveTask && !locked && !actionKey;
 
   return <section className="task-detail">
     <button className="circle-back" onClick={onBack}><ArrowLeft size={15} />All tasks</button>
@@ -202,21 +210,41 @@ function TaskDetail({
       <aside><p className="eyebrow">What to submit</p><ul>{contract.required_artifacts.map((item) => <li key={item}><CheckCircle2 size={14} />{item}</li>)}</ul><div><strong>Required paths</strong><code>{contract.required_paths.join(" · ")}</code><small>Declare at least {contract.minimum_declared_files} project files in your submission.</small></div></aside>
     </div>
 
-    {activeTask ? <footer className="task-detail-action"><div><strong>{activeTask.submission ? "Your submission can be updated" : "Ready when your work is ready"}</strong><span>Use the submission page to link your repository, exact commit, demo, and file manifest.</span></div><button className="dark-button" onClick={onOpenSubmission}>{activeTask.submission ? "Update submission" : "Submit work"}<UploadCloud size={16} /></button></footer> : <footer className="task-detail-action"><div><strong>{hasAnotherActiveTask ? "Finish your active task first" : locked ? "Peer review unlock required" : "Ready to join?"}</strong><span>{hasAnotherActiveTask ? "You can only work on one practical task at a time." : locked ? `${reviewRemaining} thoughtful review${reviewRemaining === 1 ? "" : "s"} unlock your next task.` : "The deadline starts only when you join this task."}</span></div><button className="dark-button" disabled={!canJoin} onClick={() => void onJoin(task)}>{actionKey === `claim:${task.key}` ? <><LoaderCircle className="inline-spinner" size={15} />Joining…</> : hasAnotherActiveTask || locked ? <><LockKeyhole size={15} />Unavailable</> : <>Join task <ArrowUpRight size={16} /></>}</button></footer>}
+    <div className="career-mission-link-row">
+      <button className="ghost-button" onClick={() => navigate("community", { view: "circles", query: task.competency })}>Find a Circle for feedback</button>
+      <button className="link-button" onClick={() => navigate("community", { space: "bennett-careers" })}>Campus discussions</button>
+    </div>
+    {activeTask ? <footer className="task-detail-action"><div><strong>{activeTask.submission ? "Your submission can be updated" : "Ready when your work is ready"}</strong><span>Use the submission page to link your repository, exact commit, demo, and file manifest.</span></div><button className="dark-button" onClick={onOpenSubmission}>{activeTask.submission ? "Update submission" : "Submit work"}<UploadCloud size={16} /></button></footer> : <footer className="task-detail-action"><div><strong>{otherActiveTask ? "Finish your active task first" : locked ? "Peer review unlock required" : "Ready to join?"}</strong><span>{otherActiveTask ? "You can only work on one practical task at a time." : locked ? `${reviewRemaining} thoughtful review${reviewRemaining === 1 ? "" : "s"} unlock your next task.` : "The deadline starts only when you join this task."}</span></div>{otherActiveTask ? <button className="dark-button" onClick={() => navigate("missions", { task: otherActiveTask.mission_key })}>Continue active task <ArrowUpRight size={16} /></button> : <button className="dark-button" disabled={!canJoin} onClick={() => void onJoin(task)}>{actionKey === `claim:${task.key}` ? <><LoaderCircle className="inline-spinner" size={15} />Joining…</> : locked ? <><LockKeyhole size={15} />Unavailable</> : <>Join task <ArrowUpRight size={16} /></>}</button>}</footer>}
   </section>;
 }
 
-function TaskSubmissionPage({ task, onBack, onSubmitted }: { task: CareerMissionAssignment; onBack: () => void; onSubmitted: () => Promise<void> }) {
-  return <section className="task-submission-page"><button className="circle-back" onClick={onBack}><ArrowLeft size={15} />Task details</button><header><p className="eyebrow">Submit work</p><h2>{task.title}</h2><p>Share the exact commit and evidence that represent your finished work. We check the delivery contract; your repository code does not run on the application server.</p></header><ActiveTaskSubmission task={task} onSubmitted={onSubmitted} /></section>;
+function TaskSubmissionPage({ task, onBack, onSubmitted, onAddToCard }: {
+  task: CareerMissionAssignment;
+  onBack: () => void;
+  onSubmitted: (assignment: CareerMissionAssignment) => Promise<void>;
+  onAddToCard?: (id: number) => void;
+}) {
+  const [revising, setRevising] = useState(false);
+  return <section className="task-submission-page"><button className="circle-back" onClick={onBack}><ArrowLeft size={15} />Task details</button><header><p className="eyebrow">Submit work</p><h2>{task.title}</h2><p>Share the exact commit and evidence that represent your finished work. We check the delivery contract; your repository code does not run on the application server.</p></header>{task.submission?.verification_state === "evidence_ready" && !revising ? <section className="task-submission-card" aria-label="Submission receipt">
+    <p role="status"><BadgeCheck size={18} /> Submitted. Your delivery record is ready for your Career Card.</p>
+    {onAddToCard && <button className="dark-button" onClick={() => onAddToCard(task.id)}>Add to Career Card</button>}
+    <button className="link-button" onClick={() => setRevising(true)}>Revise submission</button>
+  </section> : <ActiveTaskSubmission task={task} onSubmitted={async (assignment) => { setRevising(false); await onSubmitted(assignment); }} />}</section>;
 }
 
-function ActiveTaskSubmission({ task, onSubmitted }: { task: CareerMissionAssignment; onSubmitted: () => Promise<void> }) {
+function ActiveTaskSubmission({ task, onSubmitted }: { task: CareerMissionAssignment; onSubmitted: (assignment: CareerMissionAssignment) => Promise<void> }) {
   const { token } = useAuth();
   const [form, setForm] = useState<CareerMissionSubmissionInput>(() => initialSubmission(task));
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
 
-  useEffect(() => setForm(initialSubmission(task)), [task.id, task.submission?.id]);
+  const [manifest, setManifest] = useState(() => initialSubmission(task).declared_files.join("\n"));
+
+  useEffect(() => {
+    const current = initialSubmission(task);
+    setForm(current);
+    setManifest(current.declared_files.join("\n"));
+  }, [task.id, task.submission?.id]);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -224,8 +252,8 @@ function ActiveTaskSubmission({ task, onSubmitted }: { task: CareerMissionAssign
     setSubmitting(true);
     setError("");
     try {
-      await api.submitCareerMission(token, task.id, form);
-      await onSubmitted();
+      const { mission } = await api.submitCareerMission(token, task.id, { ...form, declared_files: manifest.split(/\r?\n/).map((line) => line.trim()).filter(Boolean) });
+      await onSubmitted(mission);
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : "Could not submit task evidence.");
     } finally {
@@ -241,7 +269,7 @@ function ActiveTaskSubmission({ task, onSubmitted }: { task: CareerMissionAssign
       <label>Pinned commit SHA<input required value={form.commit_sha} placeholder="e.g. a1b2c3d4" onChange={(event) => setForm((current) => ({ ...current, commit_sha: event.target.value }))} /></label>
       <label>Deployment or report URL<input value={form.deployment_url} placeholder="https://your-project.vercel.app" onChange={(event) => setForm((current) => ({ ...current, deployment_url: event.target.value }))} /></label>
       <label>Demo video URL<input value={form.demo_url} placeholder="YouTube, Loom, or Vimeo link" onChange={(event) => setForm((current) => ({ ...current, demo_url: event.target.value }))} /></label>
-      <label className="task-field-wide">File manifest — one relative path per line<textarea required rows={5} value={form.declared_files.join("\n")} placeholder={task.contract.required_paths.join("\n")} onChange={(event) => setForm((current) => ({ ...current, declared_files: event.target.value.split("\n").map((item) => item.trim()).filter(Boolean) }))} /></label>
+      <label className="task-field-wide">File manifest — one relative path per line<textarea required rows={5} value={manifest} placeholder={task.contract.required_paths.join("\n")} onChange={(event) => setManifest(event.target.value)} /></label>
       <label className="task-field-wide">What did you build or fix, what was difficult, and what would you improve?<textarea required rows={4} minLength={24} value={form.reflection} onChange={(event) => setForm((current) => ({ ...current, reflection: event.target.value }))} /></label>
       <label className="task-public-toggle task-field-wide"><input type="checkbox" checked={form.is_public} onChange={(event) => setForm((current) => ({ ...current, is_public: event.target.checked }))} /><span><Eye size={16} /><strong>Show this evidence in the task gallery</strong><small>Only public, delivery-complete submissions are visible for peer review.</small></span></label>
       {error && <p className="form-error task-field-wide">{error}</p>}

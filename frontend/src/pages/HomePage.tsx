@@ -5,11 +5,12 @@ import { useAuth } from "../auth/AuthContext";
 import { navigate } from "../router";
 import { CareerCardMiniature } from "../features/missions/CareerCardMiniature";
 import { DEFAULT_RESUME_LAYOUT, normalizeResumeLayout, resumeEntries } from "../features/missions/proofResumeModel";
-import type { CareerProofCard, CommunityCircle, CommunitySummary, GitHubReview, LeetCodeReview, PlacementReadiness } from "../types";
+import type { CareerMissionAssignment, CareerProofCard, CommunityCircle, CommunitySummary, GitHubReview, LeetCodeReview, PlacementReadiness } from "../types";
 import "./HomePage.css";
 
 export function HomePage({ onOpenCareerCard, careerCardVersion }: { onOpenCareerCard: () => void; careerCardVersion: number }) {
   const { token, username } = useAuth();
+  const [activeTask, setActiveTask] = useState<CareerMissionAssignment | null>(null);
   const [readiness, setReadiness] = useState<PlacementReadiness | null>(null);
   const [proof, setProof] = useState<CareerProofCard | null>(null);
   const [leetcode, setLeetcode] = useState<LeetCodeReview | null>(null);
@@ -27,6 +28,7 @@ export function HomePage({ onOpenCareerCard, careerCardVersion }: { onOpenCareer
         if (active) setFailed((current) => ({ ...current, [key]: true }));
       }).finally(() => { if (active) setLoaded((current) => ({ ...current, [key]: true })); });
     };
+    load("tasks", api.careerMissionDashboard(token), (data) => setActiveTask(data.active_mission));
     load("readiness", api.readiness(token), setReadiness);
     load("proof", api.careerProofCard(token), setProof);
     load("leetcode", api.leetCodeReview(token), setLeetcode);
@@ -65,6 +67,13 @@ export function HomePage({ onOpenCareerCard, careerCardVersion }: { onOpenCareer
   const dimensions = readiness?.dimensions.filter((item) => item.score !== null).slice(0, 3) || [];
 
   return <main className="page-grid platform-home home-dashboard">
+      <section className="home-next-task panel" aria-labelledby="home-next-task-title">
+        <div><p className="eyebrow">Next practical step</p><h2 id="home-next-task-title">{activeTask?.title || "Choose something to build"}</h2>
+          {activeTask?.due_at && <p>Due {new Date(activeTask.due_at).toLocaleDateString(undefined, { dateStyle: "medium" })}</p>}
+          {proof?.proofs[0] && <p>Latest submitted work · {proof.proofs[0].title}</p>}
+        </div>
+        <button className="dark-button" onClick={() => navigate("missions", { task: activeTask?.mission_key })}>{activeTask ? "Continue task" : "Browse tasks"} <ArrowRight size={16} /></button>
+      </section>
       <section className="home-dashboard-readiness" aria-labelledby="home-readiness-title">
         <div className="home-dashboard-section-head">
           <div><p className="eyebrow"><BarChart3 size={14} /> Your progress</p><h2 id="home-readiness-title">Placement readiness</h2></div>
