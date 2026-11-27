@@ -22,16 +22,17 @@ A student can finish a Python course and still sit down after class with no clea
 
 For example, “Built a model” is a broad claim. A reviewer who opens the submitted project can ask how the student chose a baseline, tested missing inputs, or handled a failed prediction. The student has something concrete to point to when answering.
 
-## Walkthrough from the submission video
+## How a student uses it
 
-The **2:45 demo** uses the working prototype and a populated demo account. The student is working toward an applied machine learning role.
+Imagine a student who knows basic Python, wants an applied machine learning internship, and has six hours a week. Their goal feels broad, so they keep watching tutorials without a clear deliverable. Here’s how MERITrove gives them something they can act on.
 
-| Video time | What to look for |
-| --- | --- |
-| **0:23–0:58 · Roadmap** | Target role, current skills, and weekly availability shape the plan. The next milestone shows a small, specific action and how the student will know it is done. |
-| **0:58–1:26 · Tasks and Circles** | A related inference API brief asks the student to build, handle invalid input, and test the result. The submission captures a repository and commit. The Circles search gives the student somewhere to ask how others would test missing inputs. |
-| **1:26–2:08 · Evidence and interview practice** | The Career Card shows recorded work. The workshop lets students decide which achievements to feature. Interview practice gives them a way to rehearse explaining the decisions behind that work. |
-| **2:08–2:45 · Hiring and buildathon recap** | Sample internships show offers, skills, example Readiness targets, and the kind of project evidence a reviewer would inspect. The closing explains what we connected during the event. |
+1. **Choose one concrete next step.** The student enters their target role, current skills, and weekly availability. The roadmap breaks their goal into weekly milestones. One milestone asks them to serve a model behind a small API and document how it handles errors. The student can see what to deliver, how much effort to allow, and when to mark the milestone complete.
+2. **Turn a broad skill into practical work.** The milestone links to an inference API task. The brief asks the student to define the input and output, test what happens when required input is missing, and submit a repository, pinned commit, and reflection. The student leaves with a specific piece of work and a record of the choices they made.
+3. **Get help with a real blocker.** From the task, the student can search Circles for peers working on similar problems. They can ask a focused question about testing invalid requests and use any feedback before they finish.
+4. **Use the project to prepare for an interview.** The student can practise explaining why they chose a particular validation rule or how they tested their API. Mock interview feedback and Readiness signals help them decide what to practise next.
+5. **Choose what to share.** After completing the task, the student can feature the submission in their Career Card. A reviewer can read the reflection and inspect the exact commit the student selected. The student can also export a project preview to share directly.
+
+Each step answers a decision students face between class and placements. They know what to start, what finished work looks like, where to ask for help, and how to talk about what they built.
 
 ## What we built during the buildathon
 
