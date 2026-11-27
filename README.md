@@ -2,21 +2,26 @@
 
 **Learn. Build. Show.**
 
-MERITrove helps university students turn a career goal into a weekly plan, a practical project, and work they can show a reviewer.
+MERITrove is a career preparation prototype for university students pursuing tech roles. It helps students decide what to build next, get feedback as they work, and show what they actually delivered.
 
-A student might know Python and want a tech internship, yet still spend an evening deciding what to practise. When they do build something, a résumé line rarely shows how they tested it or what they learned. MERITrove connects those two problems in one workflow.
+## The campus problem
 
-## The student journey
+A student can finish a Python course and still spend an evening wondering what to practise for an internship. They might build something on their own, get stuck without knowing whom to ask, and end up with a résumé bullet that says very little about the work. These are decisions students face between class and placements.
 
-| Step | What the student gets |
-| --- | --- |
-| **Plan the week** | Choose a target role, enter current skills and available hours, and get a roadmap with a first step, a definition of done, and weekly check-ins. |
-| **Build and collaborate** | Open a related weekly or biweekly task, find peers through Circles, and submit the finished work with a repository and an exact commit. |
-| **Prepare for interviews** | Use Readiness and mock interview feedback to decide what to practise next. GitHub and LeetCode reviews bring project activity and coding practice into view. |
-| **Show the work** | Choose and arrange completed projects, milestones, and coding activity on the Career Card. Share a project preview with a link a reviewer can inspect. |
+## How MERITrove helps
 
-## Campus hackathon demo
+| What students face | What MERITrove does | What the student gets |
+| --- | --- | --- |
+| **“I know the role I want. What should I do this week?”** | The **Direction Planner** uses a target role, current skills, and hours available each week. It shows a first step, milestones, a definition of done, and check-ins. | A task they can start today and a way to see where to pick up next week. |
+| **“I follow tutorials. How do I practise building on my own?”** | **Tasks** offers weekly and biweekly briefs for building, testing, or debugging. Related briefs open from the roadmap. Students submit a repository and the exact commit they want reviewed. | A finished project with specific decisions and tests they can discuss. |
+| **“I’m stuck. Who can help?”** | **Circles** lets students search for groups working toward similar goals and ask about specific blockers. | A place to get relevant peer feedback while they build. |
+| **“What should I improve before my interview?”** | **Interview Practice** gives students feedback on attempts. **Readiness** brings preparation evidence together, including interview activity and connected profiles. | A clearer choice about what to practise next and a chance to explain project decisions aloud. |
+| **“How do I show the depth of my work?”** | The **Career Card** lets students curate recorded projects, milestones, and coding activity. A project can include a reflection and a pinned commit a reviewer can open. | Evidence behind a skill claim and a concrete starting point for a hiring conversation. |
 
-The hackathon build connects **Roadmap → Tasks → Career Card**. In the demo, a student preparing for an applied machine learning role gets a concrete next step, opens a task to build and test an inference API, and sees how completed work can become Career Card evidence.
+## What the buildathon adds
 
-The **Hiring** tab shows sample internships with an offer, expected skills, an illustrative Readiness target, and the kind of project evidence a reviewer would look for. Students can compare these examples with their own progress before deciding what to build next.
+The buildathon work connects the existing platform’s **Roadmap → Tasks → Career Card** workflow. Weekly check-ins and links to related tasks make it easier to go from a plan to a deliverable. Completed submissions can be featured on the Career Card.
+
+**Demo example.** An applied machine learning student sees a milestone to serve a model behind a small interface. The linked inference API task turns that goal into work they can test, such as handling a prediction request with missing inputs. A submitted project gives a reviewer something specific to inspect and ask about.
+
+**Hiring preview.** Sample roles show what an internship could offer, which skills a team might ask for, and which project evidence it might inspect. Students can compare the example requirements with their own records. The sample Readiness targets are preparation signals. Reviewers assess the work and the role fit.
