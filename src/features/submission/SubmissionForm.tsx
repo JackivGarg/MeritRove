@@ -84,9 +84,9 @@ export function SubmissionForm({ taskId, completed, onComplete }: SubmissionForm
             }} />
           {contributionError && <p className="goal-error" id="contribution-error" role="alert">Add a short note about your contribution.</p>}
         </div>
-        <div className="task-actions">
+        <div className="task-actions submission-buttons">
           <button type="submit">Submit project</button>
-          <button type="button" onClick={() => setFeedback(saveSubmissionDraft(taskId, draft)
+          <button className="secondary-button" type="button" onClick={() => setFeedback(saveSubmissionDraft(taskId, draft)
             ? "Draft saved on this device."
             : "This browser couldn’t save your draft.")}>Save draft</button>
         </div>

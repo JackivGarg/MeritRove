@@ -60,3 +60,10 @@ textarea { min-height: 6rem; resize: vertical; }
 .career-contribution { white-space: pre-wrap; overflow-wrap: anywhere; }
 .project-evidence { font-weight: 650; overflow-wrap: anywhere; }
 .project-host { color: #43584d; font-weight: 400; }
+.submission-buttons { display: flex; flex-wrap: wrap; gap: .6rem; }
+@media (max-width: 36rem) {
+  .header-inner { align-items: flex-start; flex-direction: column; gap: .45rem; }
+  nav { column-gap: 1rem; }
+  .hero { padding-block: 2.25rem 1rem; }
+  .form-row select { width: 100%; }
+}
