@@ -22,6 +22,8 @@ export function CareerCard({ submissions }: { submissions: readonly ProjectSubmi
                 <p>Submitted <time dateTime={submission.submittedAt}>
                   {new Intl.DateTimeFormat("en-IN", { dateStyle: "medium" }).format(new Date(submission.submittedAt))}
                 </time></p>
+                <h4>My contribution</h4>
+                <p className="career-contribution">{submission.contribution}</p>
               </li>
             );
           })}

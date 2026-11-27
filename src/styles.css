@@ -54,3 +54,5 @@ textarea { min-height: 6rem; resize: vertical; }
 .career-projects { list-style: none; margin: 0; padding: 0; }
 .career-projects li { padding-block: 1rem; }
 .career-projects li + li { border-top: 1px solid #dce4da; }
+.career-projects h4 { margin: .75rem 0 .25rem; }
+.career-contribution { white-space: pre-wrap; overflow-wrap: anywhere; }
